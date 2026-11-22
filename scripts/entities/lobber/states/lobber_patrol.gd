@@ -20,15 +20,14 @@ func _update(_delta: float) -> void:
 		transitioned.emit(self, "LobberIdle")
 
 	elif parent.can_move:
-		parent.target_cell = parent.path_manager.calculate_path_segment(parent.path_manager_id, target_patrol_cell)
-		parent.can_move = false
+		parent.move_to_cell = parent.path_manager.calculate_path_segment(parent.path_manager_id, target_patrol_cell)
+		parent._start_move()
 
 	pass
 
 func _physics_update(_delta: float) -> void:
 	if !parent.can_move:
-		pass
-		#parent.execute_move(_delta)
+		parent._update_move(_delta)
 	pass
 
 func new_patrol_cell() -> void:

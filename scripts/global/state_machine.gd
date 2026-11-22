@@ -37,10 +37,10 @@ func _on_lobber_state_changed(old: State, new: StringName) -> void:
 	m_current_state._enter()
 
 func _set_initial() -> void:
-	parent.path_manager.entity_cell_changed.connect(_on_character_cell_changed)
+	parent.path_manager.entity_cell_changed.connect(_on_entity_cell_changed)
 
 	m_current_state = initial_state
 	m_current_state._enter()
 
-func _on_character_cell_changed(_type: LEntity, _old: Vector2i, _new: Vector2i) -> void:
+func _on_entity_cell_changed(_type: Structs.Entity, _old: Vector2i, _new: Vector2i) -> void:
 	pass

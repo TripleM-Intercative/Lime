@@ -1,9 +1,6 @@
 class_name Lobber
 extends LSCUnit
 
-@export var reaction_field_radius: float
-@export var area_of_view_radius: float
-
 @export var m_cell_drawer: CellDrawerEx
 
 var center_rect: Rect2i
@@ -12,11 +9,8 @@ func _ready() -> void:
 	super._ready()
 
 	path_manager_id = path_manager.register_entity(self, current_cell, 2, true)
-
 	cell_changed.connect(_on_cell_changed)
-
 	center_rect = Rect2i(current_cell, Vector2i(current_cell.x + 1, current_cell.y + 1))
-
 	entity_size = 2
 
 	pass # Replace with function body.

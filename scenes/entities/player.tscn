@@ -1,6 +1,5 @@
 [gd_scene format=3 uid="uid://bqcubfv3obva3"]
 
-[ext_resource type="PackedScene" uid="uid://b4py7eu03xcp7" path="res://scenes/entities/l_entity.tscn" id="1_g2els"]
 [ext_resource type="Script" uid="uid://dnxukpv7emftq" path="res://scripts/entities/player/l_player.gd" id="2_dqkch"]
 [ext_resource type="Texture2D" uid="uid://dv73wh51bt2mk" path="res://assets/images/cards/test_tex.png" id="2_qhqgy"]
 [ext_resource type="Script" uid="uid://bwnj4tlg4f738" path="res://scripts/entities/components/health_component.gd" id="4_5u6hq"]
@@ -8,21 +7,23 @@
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_c1fuu"]
 
-[node name="Player" unique_id=1969356312 instance=ExtResource("1_g2els")]
+[node name="Player" type="Node2D" unique_id=1969356312]
 script = ExtResource("2_dqkch")
 
-[node name="Sprite" parent="." index="0" unique_id=1791472282]
+[node name="Sprite" type="Sprite2D" parent="." unique_id=1791472282]
 scale = Vector2(0.02, 0.02)
 texture = ExtResource("2_qhqgy")
 
-[node name="Collision" parent="." index="1" unique_id=626519246]
+[node name="Area2D" type="Area2D" parent="." unique_id=725995656]
+
+[node name="Collision" type="CollisionShape2D" parent="Area2D" unique_id=626519246]
 shape = SubResource("CircleShape2D_c1fuu")
 
-[node name="HealthComponent" type="Node" parent="." index="2" unique_id=1646417305]
+[node name="HealthComponent" type="Node" parent="." unique_id=1646417305]
 script = ExtResource("4_5u6hq")
 max_health = 500.0
 metadata/_custom_type_script = "uid://bwnj4tlg4f738"
 
-[node name="GameplayStates" type="Node" parent="." index="3" unique_id=1788185966]
+[node name="GameplayStates" type="Node" parent="." unique_id=1788185966]
 script = ExtResource("5_d4qa6")
 metadata/_custom_type_script = "uid://dwvxtq8wy2hfx"

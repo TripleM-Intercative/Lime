@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://bnarn0rogxx7a"]
+
+[ext_resource type="Script" uid="uid://dvshempgqb55w" path="res://scripts/entities/props/projectiles/l_parabolic_arc_projectile.gd" id="1_n7yxp"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_f5ddx"]
+
+[node name="LobberMortarProjectile" type="Area2D" unique_id=496025116]
+script = ExtResource("1_n7yxp")
+metadata/_custom_type_script = "uid://dvshempgqb55w"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1671991355]
+shape = SubResource("CircleShape2D_f5ddx")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1078485703]

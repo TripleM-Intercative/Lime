@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bnarn0rogxx7a"]
 
 [ext_resource type="Script" uid="uid://dvshempgqb55w" path="res://scripts/entities/props/projectiles/l_parabolic_arc_projectile.gd" id="1_n7yxp"]
+[ext_resource type="Texture2D" uid="uid://g3nrqct4mjo8" path="res://assets/images/test_heat_icon.png" id="2_qmhbu"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_f5ddx"]
 
@@ -8,7 +9,9 @@
 script = ExtResource("1_n7yxp")
 metadata/_custom_type_script = "uid://dvshempgqb55w"
 
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1078485703]
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("2_qmhbu")
+
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1671991355]
 shape = SubResource("CircleShape2D_f5ddx")
-
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1078485703]

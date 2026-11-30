@@ -1,5 +1,5 @@
 class_name LWeaponComponent
-extends Node
+extends Node2D
 
 enum WeaponType {
 	SALVE = 0,
@@ -41,30 +41,28 @@ func _enter_tree() -> void:
 		pass # TODO: throw error
 
 func activate():
+	if m_active:
+		return
+
 	m_remaining_cap = capacity
 	m_time_until_next_round = rate_of_fire
 
 	m_active = true
-	pass
 
 func deactivate():
 	m_active = false
-	pass
 
 func _physics_process(delta: float) -> void:
 	if !m_active:
 		return
 
+	m_time_until_next_round -= delta
 	# Fire
-	if type != WeaponType.BEAM && m_time_until_next_round - delta <= 0:
-		m_time_until_next_round -= delta
+	if type != WeaponType.BEAM && m_time_until_next_round <= 0:
 		_fire()
-
-	# Next Round
-	if !m_cycle_round(delta):
-		deactivate()
-
-	pass
+		# Next Round
+		if !m_cycle_round(delta):
+			deactivate()
 
 func m_cycle_round(delta: float) -> bool:
 	var subtractor: float = 1

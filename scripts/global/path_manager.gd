@@ -238,54 +238,54 @@ func calculate_path_segment(id: int, target: Vector2i) -> Vector2i:
 func calculate_distance_path_segment(id: int, target: Vector2i, distance: float, away_only: bool) -> Vector2i:
 	if !m_entities.has(id):
 		return Vector2i(-1, -1)
-		
+
 	var entity: Structs.Entity = m_entities[id]
-	
+
 	if entity.pos == target:
 		return entity.pos
-		
+
 	var entity_distance_pow2: float = entity.pos.distance_squared_to(target)
-	
+
 	if absf(entity_distance_pow2 - distance * distance) <= distance_path_position_tolerance_pow2:
 		return entity.pos
-		
+
 	var move_away: bool = entity_distance_pow2 < distance * distance
-	
+
 	if !move_away && away_only:
 		return entity.pos
-		
+
 	var direction: Vector2 = Vector2(entity.pos - target).normalized() * (distance + 0.5)
-	
+
 	var distance_target: Vector2i = target + Vector2i(direction.round())
-	
+
 	distance_target = distance_target.clamp(m_map_rect.position, m_map_rect.end - Vector2i.ONE)
-	
+
 	var path: Array[Vector2i] = calculate_path(id, distance_target)
-	
+
 	if path.size() > 1 && m_has_space_map_and_entity(path[1], entity.size, id):
 		return path[1]
-		
+
 	#Flow Field
 	var best_cell: Vector2i = entity.pos
 	var best_error: float = absf(entity_distance_pow2 - distance * distance)
-	
+
 	for move_direction in FOUR_DIRECTIONS:
 		var neighbor: Vector2i = entity.pos + move_direction
-		
+
 		if !m_has_space_map_and_entity(neighbor, entity.size, id):
 			continue
-			
+
 		var neighbor_distance_pow2: float = neighbor.distance_squared_to(target)
-		
+
 		if away_only && neighbor_distance_pow2 < entity_distance_pow2:
 			continue
-			
+
 		var error: float = absf(neighbor_distance_pow2 - distance * distance)
-		
+
 		if error < best_error:
 			best_cell = neighbor
 			best_error = error
-		
+
 	return best_cell
 
 func is_target_reachable(id: int) -> bool:
@@ -323,19 +323,19 @@ func map_area_changed(top_left: Vector2i, size: int) -> void:
 func is_entity_in_range(id: int, character: LEntity, radius: int) -> bool:
 	if !character || !m_entities.has(id):
 		return false
-		
+
 	var diff: Vector2i = (m_entities[id].pos - character.current_cell).abs()
-	
+
 	return (diff.x + diff.y) <= radius
 
 #Get
 func get_entities_of_type(type: LEntity) -> Array[Structs.Entity]:
 	var entities: Array[Structs.Entity]
-	
+
 	for entity: Structs.Entity in m_entities.values():
 		if entity.type == type:
 			entities.push_back(entity)
-			
+
 	return entities
 
 func get_registered_entities() -> Dictionary[int, Structs.Entity]:
@@ -344,18 +344,18 @@ func get_registered_entities() -> Dictionary[int, Structs.Entity]:
 func get_entites_at_cell(cell: Vector2i) -> Array[LEntity]:
 	if m_obstacles.has(cell):
 		return []
-		
+
 	if m_obstacles[cell].is_type_empty(Enums.ObstacleType.Entity, false):
 		return []
-		
+
 	var entites: Array[LEntity] = []
-	
+
 	for entity in m_entities.values():
 		var rect: Rect2i = Rect2i(entity.pos, Vector2i(entity.size, entity.size))
-		
+
 		if rect.has_point(cell):
 			entites.push_back(entity.type)
-		
+
 	return entites
 
 #Private
@@ -429,14 +429,8 @@ func m_update_clearance(top_left: Vector2i, size: int) -> void:
 
 			if m_map_rect.has_point(check_pos):
 				m_calculate_clearance_value(check_pos)
-<<<<<<< HEAD
 				m_dirty_cells[check_pos] = true
-				
-=======
 
-	m_set_area_dirty(top_left, size)
-
->>>>>>> ce19e4c (rawr)
 	m_clearance_version += 1
 
 #Space checks
@@ -587,17 +581,6 @@ func m_is_cache_valid(cache: Structs.CachedPath, target: Vector2i) -> bool:
 	var diff: Vector2i = (cache.target - target).abs()
 
 	return diff.x + diff.y <= path_target_recalculation_offset
-<<<<<<< HEAD
-=======
-
-#Distance
-func is_entity_in_range(id: int, character: LEntity, radius: int) -> bool:
-	if !character || !m_entities.has(id):
-		return false
-
-	var diff: Vector2i = (m_entities[id].pos - character.current_cell).abs()
-
-	return (diff.x + diff.y) <= radius
 
 func get_entity_distance(id_a: int, id_b: int) -> int:
 	if !m_entities.has(id_a) || !m_entities.has(id_b):
@@ -644,4 +627,3 @@ func get_entities_in_radius(id: int, radius: float) -> Array[Structs.Entity]:
 
 func get_registerd_entitis() -> Dictionary:
 	return m_entities
->>>>>>> ce19e4c (rawr)

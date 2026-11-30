@@ -22,7 +22,6 @@ func _ready() -> void:
 	if !m_parent:
 		return
 	m_parent.health_component = self
-	print(m_parent)
 
 func apply_damage(amount: float):
 	if is_invincible:

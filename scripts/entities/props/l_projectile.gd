@@ -2,10 +2,20 @@ class_name LProjectile
 extends LProp
 
 @export var payload: LDamagePayload
+var m_gunner
+
+func _enter_tree() -> void:
+	var par = get_parent()
+	while (true):
+		if par is LEntity:
+			m_gunner = par
+			break
+		else:
+			par = par.get_parent()
 
 func _on_collide(_other: Area2D) -> void:
 	var collided: Node = _other.get_parent()
-	if get_parent() == collided:
+	if m_gunner == collided:
 		return # Projectiles should not be able to hit the gunman
 
 	if collided is LEntity:

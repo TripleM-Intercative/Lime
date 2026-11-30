@@ -7,15 +7,24 @@
 [ext_resource type="Script" uid="uid://cue3koddtaq7n" path="res://scripts/entities/lobber/states/lobber_idle.gd" id="4_41eyd"]
 [ext_resource type="Script" uid="uid://dwvxtq8wy2hfx" path="res://scripts/entities/components/gameplay_states_component.gd" id="5_kcvr8"]
 [ext_resource type="Script" uid="uid://bqb6c42h8005x" path="res://scripts/entities/lobber/states/lobber_patrol.gd" id="6_ncwyh"]
+[ext_resource type="Script" uid="uid://cr03d7x8rynwm" path="res://scripts/entities/lobber/weapons/mortar.gd" id="8_2o4y7"]
+[ext_resource type="PackedScene" uid="uid://bnarn0rogxx7a" path="res://scenes/projectiles/LobberMortarProjectile.tscn" id="9_heiyf"]
+[ext_resource type="Script" uid="uid://c21cqb5exwenx" path="res://scripts/data/l_damage_payload.gd" id="10_b0h6j"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_svysr"]
-size = Vector2(562, 610)
+size = Vector2(62, 66)
+
+[sub_resource type="Resource" id="Resource_ajsco"]
+script = ExtResource("10_b0h6j")
+amount = 120.0
+metadata/_custom_type_script = "uid://c21cqb5exwenx"
 
 [node name="Lobber" type="Node2D" unique_id=1276221416]
 script = ExtResource("2_41eyd")
 metadata/_custom_type_script = "uid://cmvr64a6d15hs"
 
 [node name="Sprite" type="Sprite2D" parent="." unique_id=1791472282]
+scale = Vector2(0.10777022, 0.10777022)
 texture = ExtResource("2_svysr")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=2038633772]
@@ -44,3 +53,13 @@ metadata/_custom_type_script = "uid://cue3koddtaq7n"
 [node name="LobberPatrol" type="Node" parent="StateMachine" unique_id=638101275]
 script = ExtResource("6_ncwyh")
 metadata/_custom_type_script = "uid://bqb6c42h8005x"
+
+[node name="Mortar" type="Node2D" parent="." unique_id=1219380501]
+script = ExtResource("8_2o4y7")
+arc_height = 500.0
+key = &"lobber_mortar"
+projectile = ExtResource("9_heiyf")
+type = 1
+rate_of_fire = 5.0
+capacity = 2.0
+payload = SubResource("Resource_ajsco")

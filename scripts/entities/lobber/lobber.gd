@@ -18,7 +18,8 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
-	pass
+	for weapon in weapons:
+		weapon.activate()
 
 func _on_cell_changed(_old: Vector2i, new: Vector2i) -> void:
 	center_rect = Rect2i(new, Vector2i(1, 1))

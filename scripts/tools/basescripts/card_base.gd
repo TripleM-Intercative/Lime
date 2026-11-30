@@ -54,6 +54,7 @@ func _process(_delta: float) -> void:
 			MapManager.clear_highlight()
 
 
+
 func init_card() -> void:
 	card_visual.init_card_visual(card_data)
 	target_cells = card_data.target_cells

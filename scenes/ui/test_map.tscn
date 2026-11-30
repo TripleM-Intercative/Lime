@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://dy8s4h4a2uk7a" path="res://scenes/ui/player_deck.tscn" id="8_a77p0"]
 [ext_resource type="Script" uid="uid://b4iobmkiaksc5" path="res://scripts/test/astar_debug_view.gd" id="8_vr11v"]
 [ext_resource type="PackedScene" uid="uid://b3y5dw7ggs8u8" path="res://scenes/entities/lobber.tscn" id="9_1vtn6"]
+[ext_resource type="PackedScene" uid="uid://dmuh5cpbibqvj" path="res://scenes/ui/loot_scene.tscn" id="10_a77p0"]
 [ext_resource type="Script" uid="uid://d7gwfn08x7gr" path="res://scripts/ui/cell_drawer_ex.gd" id="10_bem4x"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_db1lb"]
@@ -219,5 +220,7 @@ scale = Vector2(0.06, 0.06)
 reaction_field_radius = 10.0
 area_of_view_radius = 20.0
 m_cell_drawer = NodePath("../CellDrawerEx")
+
+[node name="LootScene" parent="." unique_id=1854654406 instance=ExtResource("10_a77p0")]
 
 [connection signal="editor_state_changed" from="." to="." method="_editor_state_changed"]

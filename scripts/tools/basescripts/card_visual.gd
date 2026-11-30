@@ -1,10 +1,10 @@
 class_name CardVisual
 extends Control
 
-signal on_card_gui_input(event: InputEvent)
-signal on_card_mouse_entered()
-signal on_card_mouse_exited()
-signal follow_mouse_changed(is_following: bool)
+signal on_card_gui_input(event: InputEvent, _card: CardVisual)
+signal on_card_mouse_entered(_card: CardVisual)
+signal on_card_mouse_exited(_card: CardVisual)
+signal follow_mouse_changed(is_following: bool, _card: CardVisual)
 
 const SHAKE_RETURN_DURATION: float = 0.1
 const ACTIVE_MOUSE_OFFSET: Vector2 = Vector2(16, 16)
@@ -75,13 +75,13 @@ func create_card_description() -> String:
 	return "\n".join(lines)
 
 func _on_gui_input(event: InputEvent) -> void:
-	on_card_gui_input.emit(event)
+	on_card_gui_input.emit(event, self)
 
 func _on_mouse_entered() -> void:
-	on_card_mouse_entered.emit()
+	on_card_mouse_entered.emit(self)
 
 func _on_mouse_exited() -> void:
-	on_card_mouse_exited.emit()
+	on_card_mouse_exited.emit(self)
 
 func hover_enter() -> void:
 	if rotation_tween:
@@ -181,7 +181,7 @@ func set_is_clicked(clicked: bool) -> void:
 	is_clicked = clicked
 	if is_clicked == false:
 		blend_anchor(0.0)
-	follow_mouse_changed.emit(is_clicked)
+	follow_mouse_changed.emit(is_clicked, self)
 
 func calculat_card_target_pos() -> Vector2:
 	var target_global: Vector2 = get_global_mouse_position() - self.size / 2.0

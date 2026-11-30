@@ -137,6 +137,11 @@ func create_starter_deck() -> void:
 	if !current_deck.is_empty():
 		card_size = current_deck[0].size
 
+func add_new_card(card_res: BaseCardRes):
+	var new_card = create_new_card(card_res)
+	current_deck.append(new_card)
+	draw_deck.append(new_card)
+
 func add_card_to_hand(card: CardBase, from_discard: bool = false) -> void:
 	card.reset_card()
 	current_hand.append(card)

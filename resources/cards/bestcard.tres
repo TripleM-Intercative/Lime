@@ -11,6 +11,7 @@ amount = 123.0
 
 [resource]
 script = ExtResource("4_e675u")
+rarity = 1
 card_name = "BestCard"
 card_image = ExtResource("1_ihh1y")
 heat_cost = 2

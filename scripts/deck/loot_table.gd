@@ -1,5 +1,5 @@
 class_name LootTable
-extends Node
+extends RefCounted
 
 const CARD_RESOURCES_PATH: String = "res://resources/cards/"
 
@@ -35,7 +35,7 @@ func set_up_loot_containers() -> void:
 
 func roll_base_rarity() -> Enums.Rarity:
 	var pulled_rarity: Enums.Rarity = Enums.Rarity.Common
-	var rarities: Array[int] = Enums.Rarity.values()
+	var rarities = Enums.Rarity.values()
 	var roll: float = randf()
 	var cumulative_chance: float = 0.0
 	for i in range(rarities.size() - 1, -1, -1):

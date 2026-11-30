@@ -59,19 +59,19 @@ func init_card() -> void:
 	base_z_index = self.z_index
 
 
-func _on_visual_mouse_entered() -> void:
+func _on_visual_mouse_entered(_card: CardVisual) -> void:
 	card_visual.hover_enter()
 	self.z_index = 999
 
-func _on_visual_mouse_exited() -> void:
+func _on_visual_mouse_exited(_card: CardVisual) -> void:
 	card_visual.hover_exit()
 	self.z_index = base_z_index
 
-func _on_follow_mouse_changed(is_following: bool) -> void:
+func _on_follow_mouse_changed(is_following: bool, _card: CardVisual) -> void:
 	if !is_following:
 		can_activate = false
 
-func _on_visual_gui_input(event: InputEvent) -> void:
+func _on_visual_gui_input(event: InputEvent, _card: CardVisual) -> void:
 	if event is InputEventMouseButton && event.button_index == MOUSE_BUTTON_LEFT && event.pressed:
 		is_held = true
 		card_visual.start_follow_mouse()

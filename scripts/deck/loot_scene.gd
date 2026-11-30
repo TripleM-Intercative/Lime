@@ -2,6 +2,7 @@ class_name LootScene
 extends CanvasLayer
 
 const CARD_VISUAL_SCENE: PackedScene = preload("res://scenes/ui/basecard.tscn")
+const INACTIVE_GREY: Color = Color(0.122, 0.122, 0.122, 1.0)
 
 const RARITY_TO_LOOT_AMOUNT: Dictionary[Enums.Rarity, int] = {
 	Enums.Rarity.Common: 2,
@@ -18,6 +19,7 @@ const RARITY_TO_LOOT_AMOUNT: Dictionary[Enums.Rarity, int] = {
 var loot_table: LootTable = LootTable.new()
 var cached_card_visuals: Array[CardVisual]
 var rerolls_left: int
+var card_amount: int
 
 func _init() -> void:
 	self.hide()
@@ -26,7 +28,7 @@ func _ready() -> void:
 	cards_container.offset_transform_enabled = true
 	cards_container.offset_transform_visual_only = false
 	cards_container.offset_transform_pivot_ratio = Vector2(0.5, 0.5)
-
+	
 	var max_cards: int = RARITY_TO_LOOT_AMOUNT.values().max()
 	for i in range(max_cards):
 		cached_card_visuals.append(create_card_visual())
@@ -40,8 +42,9 @@ func _ready() -> void:
 
 func open_loot() -> void:
 	self.show()
+	reset_loot_scene()
 	reroll_button.show()
-	var card_amount: int = roll_card_amount()
+	card_amount = roll_card_amount()
 	rerolls_left = card_amount
 	roll_for_loot()
 
@@ -52,7 +55,9 @@ func roll_for_loot() -> void:
 	rerolls_left -= 1
 	var used_names: Dictionary[String, bool] = {}
 	for i in range(cached_card_visuals.size()):
-		if i <= rerolls_left:
+		if i >= card_amount:
+			cached_card_visuals[i].hide()
+		elif i <= rerolls_left:
 			var pulled_card: BaseCardRes = _pull_unique_card(used_names)
 			if pulled_card != null:
 				cached_card_visuals[i].init_card_visual(pulled_card)
@@ -60,7 +65,8 @@ func roll_for_loot() -> void:
 			else:
 				cached_card_visuals[i].hide()
 		else:
-			cached_card_visuals[i].hide()
+			cached_card_visuals[i].set_color_tint(INACTIVE_GREY)
+			cached_card_visuals[i].mouse_filter = Control.MOUSE_FILTER_IGNORE
 	
 	if rerolls_left <= 0:
 		reroll_button.hide()
@@ -102,19 +108,19 @@ func create_card_visual() -> CardVisual:
 func _update_card_scales() -> void:
 	if cached_card_visuals.is_empty():
 		return
-
+	
 	var max_cards: int = RARITY_TO_LOOT_AMOUNT.values().max()
 	var card_size: Vector2 = cached_card_visuals[0].custom_minimum_size
 	var viewport_size: Vector2 = get_viewport().get_visible_rect().size
 	var separation: float = cards_container.get_theme_constant("separation")
 	var vbox_separation: float = vbox_container.get_theme_constant("separation")
-
+	
 	var total_unscaled_width: float = max_cards * card_size.x + (max_cards - 1) * separation
 	var available_width: float = viewport_size.x - separation * 2.0
 	var available_height: float = viewport_size.y - reroll_button.custom_minimum_size.y - vbox_separation - separation * 2.0
 	if available_width <= 0.0 or available_height <= 0.0:
 		return
-
+	
 	var scale_x: float = available_width / total_unscaled_width
 	var scale_y: float = available_height / card_size.y
 	var card_scale: float = minf(minf(scale_x, scale_y), 1.0)
@@ -125,3 +131,8 @@ func add_card_to_deck(new_card: BaseCardRes) -> void:
 		return
 	deck.add_new_card(new_card)
 	deck.deck_animator.anim_move_to_deck_pos(deck.draw_deck_img)
+
+func reset_loot_scene():
+	for visual in cached_card_visuals:
+		visual.set_color_tint(Color(1,1,1,1))
+		visual.mouse_filter = Control.MOUSE_FILTER_STOP

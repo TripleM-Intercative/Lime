@@ -29,6 +29,7 @@ var viewport_size: Vector2
 var origin_offset: Vector2 = Vector2.ZERO
 var origin_rotation: float
 var is_clicked: bool = false
+var receives_input: bool = true
 var mouse_velocity: Vector2
 var anchor_blend: float = 0.0
 
@@ -73,6 +74,9 @@ func create_card_description() -> String:
 		if text != "":
 			lines.append(text)
 	return "\n".join(lines)
+
+func set_color_tint(new_tint: Color) -> void:
+	self.modulate = new_tint
 
 func _on_gui_input(event: InputEvent) -> void:
 	on_card_gui_input.emit(event, self)
@@ -131,7 +135,7 @@ func move_card(target: Vector2, duration: float, clicked: bool) -> void:
 	move_tween.set_ease(Tween.EASE_IN_OUT)
 	move_tween.set_trans(Tween.TRANS_SINE)
 	move_tween.tween_property(self, "offset_transform_position", target, duration)
-
+	
 	if clicked:
 		move_tween.finished.connect(set_is_clicked.bind(true))
 	else:
@@ -148,19 +152,19 @@ func rotate_card(target: float, duration: float) -> void:
 func shake_card(strength: float = 10.0, duration: float = 0.3, steps: int = 8) -> void:
 	if is_clicked:
 		return
-
+	
 	var was_moving: bool = move_tween != null && move_tween.is_running()
 	if move_tween:
 		move_tween.kill()
 	if shake_tween:
 		shake_tween.kill()
-
+	
 	shake_tween = create_tween()
 	if was_moving:
 		shake_tween.tween_property(self, "offset_transform_position", origin_offset, SHAKE_RETURN_DURATION)
 	else:
 		offset_transform_position = origin_offset
-
+	
 	var step_time: float = duration / steps
 	for i in steps:
 		var falloff: float = 1.0 - float(i) / steps

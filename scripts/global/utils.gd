@@ -48,12 +48,33 @@ static func safe_image_to_assets(source: String, save_name: String) -> String:
 		print("Failed to copy file. Error code: ", error)
 		return DEFAULT_CARD_IMAGE
 
+static func get_subclasses(base_class_name: String, include_abstract: bool = false) -> Array[Dictionary]:
+	var all_classes: Array[Dictionary] = ProjectSettings.get_global_class_list()
+	var base_of: Dictionary = {}
+	for class_: Dictionary in all_classes:
+		base_of[String(class_["class"])] = String(class_["base"])
+	
+	var result: Array[Dictionary] = []
+	for class_: Dictionary in all_classes:
+		if !include_abstract && class_.get("is_abstract", false):
+			continue
+		var base: String = String(class_["base"])
+		while base != "":
+			if base == base_class_name:
+				result.append(class_)
+				break
+			base = base_of.get(base, "")
+	
+	result.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
+		return String(a["class"]).naturalnocasecmp_to(String(b["class"])) < 0)
+	return result
+
 static func create_card_script(card_name: String, resource_path: String) -> String:
 	var full_path: String = CARD_SCRIPT_PATH + card_name.to_snake_case() + "_card.gd"
-
+	
 	if not DirAccess.dir_exists_absolute(CARD_SCRIPT_PATH):
 		DirAccess.make_dir_recursive_absolute(CARD_SCRIPT_PATH)
-
+	
 	var file: FileAccess = FileAccess.open(full_path, FileAccess.WRITE)
 	if file == null:
 		print("Failed to create card script. Error code: ", FileAccess.get_open_error())
@@ -62,13 +83,13 @@ static func create_card_script(card_name: String, resource_path: String) -> Stri
 	var parent_card_class: String = "CardBase"
 	
 	var new_script_class_name: String = card_name.to_pascal_case()
-
+	
 	file.store_string("extends " + parent_card_class + "\nclass_name " + new_script_class_name + "\n\nfunc _init() -> void:\n\tcard_data = preload(\"%s\")\n" % resource_path)
 	file.close()
-
+	
 	if Engine.is_editor_hint():
 		EditorInterface.get_resource_filesystem().update_file(full_path)
-
+	
 	return full_path
 
 static func create_float_input_field(text: String, on_value_changed: Callable) -> HBoxContainer:
@@ -117,7 +138,39 @@ static func create_dropdown_input_with_enum(options: Dictionary	, text: String, 
 	container.add_child(dropdown)
 	
 	return container
+
+static func create_dropdown_input_with_subclasses(base_class: Script, text: String, on_value_changed: Callable, selected_script: Script = null, allow_none: bool = true) -> VBoxContainer:
+	var container: VBoxContainer = VBoxContainer.new()
+	var input_text: Label = Label.new()
+	var dropdown: OptionButton = OptionButton.new()
 	
+	input_text.text = text
+	
+	if allow_none:
+		dropdown.add_item("None")
+		dropdown.set_item_metadata(0, "")
+	
+	var subclasses: Array[Dictionary] = get_subclasses(base_class.get_global_name())
+	for subclass: Dictionary in subclasses:
+		var idx: int = dropdown.item_count
+		dropdown.add_item(String(subclass["class"]))
+		dropdown.set_item_metadata(idx, String(subclass["path"]))
+	
+	if selected_script != null:
+		for i: int in dropdown.item_count:
+			if dropdown.get_item_metadata(i) == selected_script.resource_path:
+				dropdown.select(i)
+				break
+	
+	dropdown.item_selected.connect(func(index: int):
+		var path: String = dropdown.get_item_metadata(index)
+		var chosen_script: Script = load(path) if path != "" else null
+		on_value_changed.call(chosen_script))
+	
+	container.add_child(input_text)
+	container.add_child(dropdown)
+	return container
+
 static func create_int_input_field(text: String, on_value_changed: Callable) -> HBoxContainer:
 	var container: HBoxContainer = HBoxContainer.new()
 	var input_text: Label = Label.new()

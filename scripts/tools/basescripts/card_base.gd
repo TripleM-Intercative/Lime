@@ -17,6 +17,7 @@ var can_activate: bool = false
 var target_cells: Array[Vector2i]
 
 var gamble_active: bool = false
+var weapon: Node
 
 func _init() -> void:
 	card_visual = CARD_VISUAL_SCENE.instantiate() as CardVisual

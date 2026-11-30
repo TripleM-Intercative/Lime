@@ -301,6 +301,7 @@ func _on_range_type_changed(new_type: Enums.RangeType):
 
 func create_base_rarity_input():
 	var base_rarity_input: VBoxContainer = Utils.create_dropdown_input_with_enum(Enums.Rarity, "Base Rarity", _on_base_rarity_changed)
+	(base_rarity_input.get_child(Utils.VALUE_CHILD_INDEX) as OptionButton).select(card.rarity)
 	content.add_child(base_rarity_input)
 
 func _on_base_rarity_changed(new_rarity: Enums.Rarity):
@@ -391,7 +392,7 @@ func create_effects_input():
 		create_effect_entry(effect)
 
 func fill_effect_menu(popup: PopupMenu):
-	var classes: Array[Dictionary] = get_effect_classes()
+	var classes: Array[Dictionary] = Utils.get_subclasses(EFFECT_BASE_CLASS)
 	var types: Array[int] = []
 	for effect_class: Dictionary in classes:
 		var instance: CardEffect = load(effect_class["path"]).new()
@@ -411,22 +412,6 @@ func fill_effect_menu(popup: PopupMenu):
 		var effect: CardEffect = load(classes[id]["path"]).new()
 		card.effects.append(effect)
 		create_effect_entry(effect))
-
-func get_effect_classes() -> Array[Dictionary]:
-	var all_classes: Array[Dictionary] = ProjectSettings.get_global_class_list()
-	var base_of: Dictionary = {}
-	for c: Dictionary in all_classes:
-		base_of[String(c["class"])] = String(c["base"])
-
-	var result: Array[Dictionary] = []
-	for c: Dictionary in all_classes:
-		var base: String = String(c["base"])
-		while base != "":
-			if base == EFFECT_BASE_CLASS:
-				result.append(c)
-				break
-			base = base_of.get(base, "")
-	return result
 
 func create_effect_entry(effect: CardEffect):
 	var entry: VBoxContainer = VBoxContainer.new()

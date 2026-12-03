@@ -5,6 +5,9 @@ var m_parent: LEntity
 
 var invincibility_timer: Timer = Timer.new()
 var stun_timer: Timer = Timer.new()
+var acid_timer: Timer = Timer.new()
+
+var acid_stacks: int = 0
 
 func _ready() -> void:
 	m_parent = get_parent()
@@ -17,6 +20,7 @@ func _ready() -> void:
 func _init_timers():
 	_init_invincibility_timer()
 	_init_stun_timer()
+	_init_acid_timer()
 
 
 func recalculate_timer(timer: Timer, new_time: float):
@@ -51,3 +55,17 @@ func _init_stun_timer():
 func _end_stun():
 	m_parent.is_stunned = false
 	print("End Stun")
+
+func apply_acid(amount: int):
+	acid_stacks += amount
+	if acid_timer.is_stopped():
+		acid_timer.start()
+
+func _apply_acid_damage():
+	m_parent.health_component.apply_damage(acid_stacks as float)
+
+func _init_acid_timer():
+	acid_timer.one_shot = false
+	acid_timer.wait_time = 1.0
+	acid_timer.timeout.connect(_apply_acid_damage)
+	add_child(acid_timer)

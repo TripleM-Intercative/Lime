@@ -12,31 +12,37 @@
 [ext_resource type="Script" uid="uid://c21cqb5exwenx" path="res://scripts/data/l_damage_payload.gd" id="10_b0h6j"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_svysr"]
-size = Vector2(62, 66)
+size = Vector2(28, 30)
 
 [sub_resource type="Resource" id="Resource_ajsco"]
 script = ExtResource("10_b0h6j")
 amount = 120.0
 metadata/_custom_type_script = "uid://c21cqb5exwenx"
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2o4y7"]
+content_margin_left = 2.0
+content_margin_top = 2.0
+content_margin_right = 2.0
+content_margin_bottom = 2.0
+bg_color = Color(1, 0, 0, 0.4509804)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+corner_detail = 6
+
 [node name="Lobber" type="Node2D" unique_id=1276221416]
 script = ExtResource("2_41eyd")
 metadata/_custom_type_script = "uid://cmvr64a6d15hs"
 
 [node name="Sprite" type="Sprite2D" parent="." unique_id=1791472282]
-scale = Vector2(0.10777022, 0.10777022)
+scale = Vector2(0.049822066, 0.047511306)
 texture = ExtResource("2_svysr")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=2038633772]
 
 [node name="Collision" type="CollisionShape2D" parent="Area2D" unique_id=626519246]
 shape = SubResource("RectangleShape2D_svysr")
-
-[node name="HealthComponent" type="Node" parent="." unique_id=1252795309]
-script = ExtResource("4_7uc36")
-max_health = 200.0
-shield = 200.0
-metadata/_custom_type_script = "uid://bwnj4tlg4f738"
 
 [node name="GameplayStates" type="Node" parent="." unique_id=791416559]
 script = ExtResource("5_kcvr8")
@@ -63,3 +69,18 @@ type = 1
 rate_of_fire = 5.0
 capacity = 2.0
 payload = SubResource("Resource_ajsco")
+
+[node name="HealthComponent" type="Node" parent="." unique_id=1646745620]
+script = ExtResource("4_7uc36")
+max_health = 250.0
+shield = 50.0
+metadata/_custom_type_script = "uid://bwnj4tlg4f738"
+
+[node name="HealthBar" type="ProgressBar" parent="." unique_id=1444809872]
+offset_left = -22.0
+offset_top = -25.0
+offset_right = 22.0
+offset_bottom = -21.0
+theme_override_styles/fill = SubResource("StyleBoxFlat_2o4y7")
+value = 7.03
+show_percentage = false

@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://bm2behjkllwmj" path="res://resources/neo_zero_buildings_02.png" id="1_ygxep"]
 [ext_resource type="Script" uid="uid://cpip88qtjtfn2" path="res://scripts/control/draggable_camera_2d.gd" id="2_2lkk8"]
 [ext_resource type="PackedScene" uid="uid://bqcubfv3obva3" path="res://scenes/entities/player.tscn" id="4_lwawy"]
+[ext_resource type="PackedScene" uid="uid://drosqsbxjfgyp" path="res://scenes/ui/hud_components/heat_meter.tscn" id="7_bem4x"]
 [ext_resource type="PackedScene" uid="uid://dy8s4h4a2uk7a" path="res://scenes/ui/player_deck.tscn" id="8_a77p0"]
 [ext_resource type="Script" uid="uid://b4iobmkiaksc5" path="res://scripts/test/astar_debug_view.gd" id="8_vr11v"]
 [ext_resource type="PackedScene" uid="uid://b3y5dw7ggs8u8" path="res://scenes/entities/lobber.tscn" id="9_1vtn6"]
@@ -206,6 +207,15 @@ mouse_filter = 1
 [node name="PlayerDeck" parent="CanvasLayer/Control" unique_id=750561058 instance=ExtResource("8_a77p0")]
 layout_mode = 1
 
+[node name="HeatMeter" parent="CanvasLayer" unique_id=1579342088 instance=ExtResource("7_bem4x")]
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_right = 1.5258789e-05
+grow_horizontal = 1
+grow_vertical = 1
+scale = Vector2(0.125, 0.125)
+
 [node name="AStarDebugView" type="Node2D" parent="." unique_id=1691525539 node_paths=PackedStringArray("map")]
 script = ExtResource("8_vr11v")
 map = NodePath("../TileMapLayer")
@@ -216,7 +226,7 @@ script = ExtResource("10_bem4x")
 metadata/_custom_type_script = "uid://d7gwfn08x7gr"
 
 [node name="Lobber" parent="." unique_id=1306159416 node_paths=PackedStringArray("m_cell_drawer") instance=ExtResource("9_1vtn6")]
-position = Vector2(515, 76)
+position = Vector2(512, 80)
 m_cell_drawer = NodePath("../CellDrawerEx")
 reaction_field_radius = 10.0
 area_of_view_radius = 20.0

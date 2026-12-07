@@ -13,7 +13,7 @@ func _ready() -> void:
 	for child in get_children():
 		if child is State:
 			m_states.append(child)
-			child.transitioned.connect(_on_lobber_state_changed)
+			child.transitioned.connect(_on_state_changed)
 
 	parent = get_parent() as LEntity
 	assert(parent, "StateMachine is not a direct child of an entity")
@@ -28,7 +28,7 @@ func _physics_process(delta: float) -> void:
 	if m_current_state:
 		m_current_state._physics_update(delta)
 
-func _on_lobber_state_changed(old: State, new: StringName) -> void:
+func _on_state_changed(old: State, new: StringName) -> void:
 	if old != m_current_state:
 		return
 
@@ -37,10 +37,10 @@ func _on_lobber_state_changed(old: State, new: StringName) -> void:
 	m_current_state._enter()
 
 func _set_initial() -> void:
-	parent.path_manager.entity_cell_changed.connect(_on_character_cell_changed)
+	parent.path_manager.entity_cell_changed.connect(_on_entity_cell_changed)
 
 	m_current_state = initial_state
 	m_current_state._enter()
 
-func _on_character_cell_changed(_type: LEntity, _old: Vector2i, _new: Vector2i) -> void:
+func _on_entity_cell_changed(_type: Structs.Entity, _old: Vector2i, _new: Vector2i) -> void:
 	pass

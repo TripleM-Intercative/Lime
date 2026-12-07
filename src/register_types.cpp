@@ -1,6 +1,7 @@
 #include "register_types.h"
 
 #include "editor/build_lime_btn.hpp"
+#include "interpol/interpolation_system.h"
 #include "gdexample.h"
 
 
@@ -14,8 +15,9 @@ using namespace godot;
 
 void initialize_lime_module(ModuleInitializationLevel p_level)
 {
-	if ( p_level != MODULE_INITIALIZATION_LEVEL_SCENE ) {
+	if ( p_level == MODULE_INITIALIZATION_LEVEL_SCENE ) {
 		GDREGISTER_CLASS(GDExample);
+		GDREGISTER_CLASS(LInterpolationSystem);
 	}
 
 

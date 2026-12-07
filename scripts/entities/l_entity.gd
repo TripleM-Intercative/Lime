@@ -1,13 +1,11 @@
 class_name LEntity
-extends CharacterBody2D
+extends Node2D
 
-signal died
 signal cell_changed(old: Vector2i, new: Vector2i)
 
-@export var health: int:
-	set = _set_heath
-
 @export var faction_id: = 0
+
+var weapons: Array[LWeaponComponent]
 
 @onready var path_manager: PathManager = %PathManager
 var path_manager_id: int
@@ -33,6 +31,11 @@ var move_to_pos: Vector2 = Vector2.ZERO
 var current_cell: Vector2i = Vector2i.ZERO:
 	get = _get_current_cell
 
+
+func submit_payload(_payload: LDamagePayload) -> void:
+	if _payload is LDamagePayload: # For future if we want more payload types
+		health_component.apply_damage(_payload.amount)
+
 func _ready() -> void:
 
 	map = MapManager.current_map
@@ -41,18 +44,14 @@ func _ready() -> void:
 	move_to_cell = move_from_cell
 
 	cell_changed.emit(null, current_cell)
-	
+
 	position = move_from_pos
 
-	path_manager.entity_cell_changed.connect(_characer_cell_changed)
-	
+	path_manager.entity_cell_changed.connect(_entity_cell_changed)
 
-func _set_heath(val: int) -> void:
-	health = val
-	if (health <= 0):
-		died.emit()
+	add_to_group(get_class())
 
-func _characer_cell_changed(_type: LEntity, _old: Vector2i, _new: Vector2i) -> void:
+func _entity_cell_changed(_entity: Structs.Entity, _old: Vector2i, _new: Vector2i) -> void:
 	pass
 
 func _move_from_cell(val: Vector2i) -> void:

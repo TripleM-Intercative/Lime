@@ -14,7 +14,6 @@ func _ready() -> void:
 	if !m_parent:
 		return
 	m_parent.gameplay_states = self
-	print(m_parent)
 	_init_timers()
 
 func _init_timers():

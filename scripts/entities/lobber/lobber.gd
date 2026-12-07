@@ -1,9 +1,6 @@
 class_name Lobber
 extends LSCUnit
 
-@export var reaction_field_radius: float
-@export var area_of_view_radius: float
-
 @export var m_cell_drawer: CellDrawerEx
 
 var center_rect: Rect2i
@@ -12,11 +9,8 @@ func _ready() -> void:
 	super._ready()
 
 	path_manager_id = path_manager.register_entity(self, current_cell, 2, true)
-
 	cell_changed.connect(_on_cell_changed)
-
 	center_rect = Rect2i(current_cell, Vector2i(current_cell.x + 1, current_cell.y + 1))
-
 	entity_size = 2
 
 	pass # Replace with function body.
@@ -24,7 +18,8 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
-	pass
+	for weapon in weapons:
+		weapon.activate()
 
 func _on_cell_changed(_old: Vector2i, new: Vector2i) -> void:
 	center_rect = Rect2i(new, Vector2i(1, 1))

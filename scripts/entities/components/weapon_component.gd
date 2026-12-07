@@ -1,0 +1,92 @@
+class_name LWeaponComponent
+extends Node2D
+
+enum WeaponType {
+	SALVE = 0,
+	SINGLE_SHOT,
+	BEAM
+}
+
+@export var key: StringName
+@export var w_range: float
+@export var projectile: PackedScene
+@export var type: WeaponType:
+	set(value):
+		if value == type: return
+		type = value
+		notify_property_list_changed()
+
+## Every x sconds the wepaon fires
+@export var rate_of_fire: float = 1.0
+
+## Rounds in a mag ( rounded )
+# Seconds of usage when used as a Beam
+@export var capacity: float = 10
+
+@export var payload: LDamagePayload
+
+var m_active: bool = false
+
+var m_remaining_cap: float
+var m_time_until_next_round: float
+
+var m_parent: LEntity
+
+func _enter_tree() -> void:
+	var parent: Node = get_parent()
+	if parent is LEntity:
+		m_parent = parent
+		parent.weapons.append(self)
+	else:
+		pass # TODO: throw error
+
+func activate():
+	if m_active:
+		return
+
+	m_remaining_cap = capacity
+	m_time_until_next_round = rate_of_fire
+
+	m_active = true
+
+func deactivate():
+	m_active = false
+
+func _physics_process(delta: float) -> void:
+	if !m_active:
+		return
+
+	m_time_until_next_round -= delta
+	# Fire
+	if type != WeaponType.BEAM && m_time_until_next_round <= 0:
+		_fire()
+		# Next Round
+		if !m_cycle_round(delta):
+			deactivate()
+
+func m_cycle_round(delta: float) -> bool:
+	var subtractor: float = 1
+	if type == WeaponType.BEAM:
+		subtractor = delta
+
+	if m_remaining_cap - subtractor > 0.0:
+		m_remaining_cap -= subtractor
+		if type != WeaponType.BEAM:
+			m_time_until_next_round = rate_of_fire
+		return true
+
+	return false
+
+func _validate_property(property: Dictionary):
+	if property.name == "rate_of_fire" || property.name == "capacity":
+		match type:
+			WeaponType.SALVE:
+				pass
+			WeaponType.SINGLE_SHOT:
+				property.usage |= PROPERTY_USAGE_READ_ONLY
+			WeaponType.BEAM:
+				if property.name == "rate_of_fire":
+					property.usage |= PROPERTY_USAGE_READ_ONLY
+
+func _fire():
+	pass

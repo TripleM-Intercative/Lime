@@ -2,12 +2,16 @@ class_name HealthComponent
 extends Node
 
 signal died
+signal health_changed(new_health: float)
 
 const SHIELD_NEGATE_FACTOR: float = 0.2
 
 @export var max_health: float
 @export var shield:float = 0
 @export var revive_aktiv: bool
+
+@onready var m_health_bar: ProgressBar
+var m_health_tween: Tween
 
 var is_invincible: bool = false
 
@@ -22,7 +26,8 @@ func _ready() -> void:
 	if !m_parent:
 		return
 	m_parent.health_component = self
-	print(m_parent)
+
+	call_deferred("m_get_healt_bar")
 
 func apply_damage(amount: float):
 	if is_invincible:
@@ -52,6 +57,20 @@ func set_reviving(aktiv: bool):
 
 func _set_heath(val: float) -> void:
 	current_health = val
+	health_changed.emit(current_health)
+
+	if m_health_bar:
+		if current_health == max_health:
+			m_health_bar.visible = false
+		else:
+			m_health_bar.visible = true
+			print(m_health_bar.visible)
+			if m_health_tween and m_health_tween.is_running():
+					m_health_tween.kill()
+
+			m_health_tween = create_tween()
+			m_health_tween.tween_property(m_health_bar, "value", current_health, 0.2).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+
 	if (current_health <= 0):
 		if revive_aktiv:
 			revive_aktiv = false
@@ -61,3 +80,10 @@ func _set_heath(val: float) -> void:
 			m_parent.path_manager.unregister_entity(m_parent.path_manager_id)
 			m_parent.queue_free()
 			died.emit()
+
+func m_get_healt_bar():
+	m_health_bar = get_node("../HealthBar")
+	if m_health_bar:
+		m_health_bar.max_value = max_health
+		m_health_bar.value = current_health
+		m_health_bar.visible = false

@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://dafmbnlpdxwi3"]
+
+[ext_resource type="Script" uid="uid://cpw7jvl2dcuwj" path="res://scripts/entities/props/projectiles/l_homing_projectile.gd" id="1_atr8g"]
+[ext_resource type="Texture2D" uid="uid://g3nrqct4mjo8" path="res://assets/images/test_heat_icon.png" id="2_uhg18"]
+[ext_resource type="Script" uid="uid://c21cqb5exwenx" path="res://scripts/data/l_damage_payload.gd" id="2_wmb7a"]
+
+[sub_resource type="Resource" id="Resource_mpois"]
+script = ExtResource("2_wmb7a")
+amount = 100.0
+metadata/_custom_type_script = "uid://c21cqb5exwenx"
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_f5ddx"]
+
+[node name="TestRocket" type="Area2D" unique_id=1066577844]
+script = ExtResource("1_atr8g")
+payload = SubResource("Resource_mpois")
+metadata/_custom_type_script = "uid://cpw7jvl2dcuwj"
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=579514305]
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("2_uhg18")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1101561052]
+shape = SubResource("CircleShape2D_f5ddx")

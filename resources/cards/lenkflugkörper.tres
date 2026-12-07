@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="BaseCardRes" format=3 uid="uid://dg2ja618u5xee"]
+
+[ext_resource type="Texture2D" uid="uid://bnwvotqfw64nj" path="res://assets/images/cards/lenkflugkörper_tex.png" id="1_c481j"]
+[ext_resource type="Script" uid="uid://coxyr1en15sn2" path="res://scripts/effects/card_effect.gd" id="2_ymp8c"]
+[ext_resource type="Script" uid="uid://ca8i5mdaplfnr" path="res://scripts/effects/damage.gd" id="3_iyqod"]
+[ext_resource type="Script" uid="uid://dkww2h5dqbefv" path="res://scripts/tools/basescripts/base_card_res.gd" id="4_dkdeo"]
+
+[sub_resource type="Resource" id="Resource_5tcwq"]
+script = ExtResource("3_iyqod")
+damage_amount = 50.0
+
+[resource]
+script = ExtResource("4_dkdeo")
+card_name = "Lenkflugkörper"
+card_image = ExtResource("1_c481j")
+heat_cost = 1
+heat_cost_amount = 3
+range_type = 1
+card_range = 10
+effects = Array[ExtResource("2_ymp8c")]([SubResource("Resource_5tcwq")])

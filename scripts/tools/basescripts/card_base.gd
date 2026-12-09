@@ -107,7 +107,6 @@ func use_card() -> void:
 	var cells: Array[Vector2i] = MapManager.get_cells_in_range(target_cells)
 	var targets: Array[LEntity] = MapManager.get_entities_in_cells(cells)
 	MapManager.clear_highlight()
-	
 	if !gamble_active:
 		apply_card_effects(targets)
 	else:

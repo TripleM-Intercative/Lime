@@ -18,6 +18,15 @@ var input_buffer: StringName = &""
 var path_target_cell: Vector2i = Vector2i.ZERO
 var use_path: bool = false
 
+static var instance: LPlayer
+
+func _enter_tree() -> void:
+	instance = self
+
+func _exit_tree() -> void:
+	if instance == self:
+		instance = null
+
 func _ready() -> void:
 	super._ready()
 

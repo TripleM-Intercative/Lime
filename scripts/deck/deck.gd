@@ -39,7 +39,6 @@ var deck_animator: DeckAnimator
 func _init() -> void:
 	set_up_card_pool()
 
-
 func _ready() -> void:
 	viewport_size = get_viewport().get_visible_rect().size
 	create_deck_visuals()

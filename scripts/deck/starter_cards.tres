@@ -12,6 +12,7 @@
 [ext_resource type="Script" uid="uid://cegj22onebuxv" path="res://scripts/deck/start_deck.gd" id="10_4igdm"]
 [ext_resource type="Resource" uid="uid://bb1y1stamete4" path="res://resources/cards/newcard.tres" id="10_lphu1"]
 [ext_resource type="Resource" uid="uid://ce0c1vk5djiw6" path="res://resources/cards/cordula.tres" id="11_rauy5"]
+[ext_resource type="Resource" uid="uid://dg2ja618u5xee" path="res://resources/cards/lenkflugkörper.tres" id="12_shurc"]
 
 [resource]
 script = ExtResource("10_4igdm")
@@ -25,6 +26,7 @@ ExtResource("7_m2bcn"): 1,
 ExtResource("8_l5po7"): 1,
 ExtResource("9_lipqd"): 2,
 ExtResource("10_lphu1"): 1,
-ExtResource("11_rauy5"): 3
+ExtResource("11_rauy5"): 3,
+ExtResource("12_shurc"): 4
 })
 metadata/_custom_type_script = "uid://cegj22onebuxv"

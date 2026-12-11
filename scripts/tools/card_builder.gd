@@ -76,7 +76,7 @@ func _create_spacer() -> Control:
 
 func show_start_screen():
 	clear_content()
-
+	
 	content.add_child(_create_button("Create New Card", func():
 		show_card_form(BaseCardRes.new(), "")))
 	content.add_child(_create_button("Edit Card", show_card_select))
@@ -84,7 +84,7 @@ func show_start_screen():
 func show_card_select():
 	clear_content()
 	load_all_cards()
-
+	
 	search_field = LineEdit.new()
 	search_field.placeholder_text = "Search cards..."
 	search_field.clear_button_enabled = true
@@ -115,10 +115,10 @@ func _on_delete_pressed():
 	var selected: PackedInt32Array = card_list.get_selected_items()
 	if selected.is_empty():
 		return
-
+	
 	var index: int = selected[0]
 	var path: String = card_list.get_item_metadata(index)
-
+	
 	var dialog: ConfirmationDialog = ConfirmationDialog.new()
 	dialog.title = "Delete Card"
 	dialog.dialog_text = "Are you sure you want to delete %s?" % card_list.get_item_text(index)
@@ -133,24 +133,24 @@ func _on_delete_pressed():
 func delete_card(res_path: String):
 	var res: BaseCardRes = load(res_path)
 	var files: Array[String] = [res_path]
-
+	
 	var script_path: String = find_card_script(res_path)
 	if script_path != "":
 		files.append(script_path)
-
+	
 	if res.card_image:
 		var image_path: String = res.card_image.resource_path
 		if image_path.begins_with(Utils.CARD_IMAGE_FOLDER_PATH) && !is_image_in_use(image_path, res_path):
 			files.append(image_path)
-
+	
 	for file: String in files:
 		_delete_file(file)
 		_delete_file(file + ".import")
 		_delete_file(file + ".uid")
-
+	
 	EditorInterface.get_resource_filesystem().scan()
 	print("CardBuilder: Deleted " + res.card_name)
-
+	
 	load_all_cards()
 	fill_card_list(search_field.text)
 
@@ -244,6 +244,7 @@ func show_card_form(card_res: BaseCardRes, path: String):
 	create_heat_input()
 	create_card_range_input()
 	create_exhaust_input()
+	create_weapon_input()
 	create_range_type_input()
 	create_grid_selector_input()
 	create_effects_input()
@@ -345,8 +346,12 @@ func create_exhaust_input():
 	var exhaust_input: HBoxContainer = Utils.create_bool_input_field("Is exhausted on use",
 	func(value: bool): card.exhausted_on_use = value )
 	(exhaust_input.get_child(Utils.VALUE_CHILD_INDEX) as CheckBox).set_pressed_no_signal(card.exhausted_on_use)
-	
 	content.add_child(exhaust_input)
+
+func create_weapon_input():
+	var weapon_input: VBoxContainer = Utils.create_dropdown_input_with_subclasses(LWeaponComponent,"Weapon",
+	func(value: Script): card.weapon = value,card.weapon)
+	content.add_child(weapon_input)
 
 func create_grid_selector_input():
 	var grid_selector: GridSelector = GridSelector.new()
@@ -453,7 +458,7 @@ func create_property_field(effect: CardEffect, prop: Dictionary) -> Control:
 	var prop_name: String = prop["name"]
 	var label: String = prop_name.capitalize()
 	var current: Variant = effect.get(prop_name)
-
+	
 	match prop["type"]:
 		TYPE_BOOL:
 			var bool_field: HBoxContainer = Utils.create_bool_input_field(label,
@@ -472,7 +477,7 @@ func create_property_field(effect: CardEffect, prop: Dictionary) -> Control:
 				func(value: float): effect.set(prop_name, value))
 			float_field.get_child(Utils.VALUE_CHILD_INDEX).value = current
 			return float_field
-
+	
 	return null
 
 func create_enum_field(effect: CardEffect, prop: Dictionary) -> Control:
@@ -481,16 +486,16 @@ func create_enum_field(effect: CardEffect, prop: Dictionary) -> Control:
 	var label: Label = Label.new()
 	label.text = prop_name.capitalize()
 	var dropdown: OptionButton = OptionButton.new()
-
+	
 	for entry: String in String(prop["hint_string"]).split(","):
 		var parts: PackedStringArray = entry.split(":")
 		var value: int = int(parts[1]) if parts.size() > 1 else dropdown.item_count
 		dropdown.add_item(parts[0], value)
-
+	
 	dropdown.select(dropdown.get_item_index(effect.get(prop_name)))
 	dropdown.item_selected.connect(func(index: int):
 		effect.set(prop_name, dropdown.get_item_id(index)))
-
+	
 	row.add_child(label)
 	row.add_child(dropdown)
 	return row
@@ -514,17 +519,17 @@ func create_new_card() -> bool:
 	if card.card_name.strip_edges() == "":
 		push_warning("CardBuilder: Please enter a card name.")
 		return false
-
+	
 	var path: String = NEW_CARD_PATH + card.card_name.to_lower().to_snake_case() + ".tres"
 	if FileAccess.file_exists(path):
 		push_warning("CardBuilder: A card already exists at " + path)
 		return false
 	
 	apply_image()
-
+	
 	if not DirAccess.dir_exists_absolute(NEW_CARD_PATH):
 		DirAccess.make_dir_recursive_absolute(NEW_CARD_PATH)
-
+	
 	if ResourceSaver.save(card, path) != OK:
 		push_error("CardBuilder: Failed creating resource for " + card.card_name)
 		return false
@@ -539,11 +544,11 @@ func save_edited_card() -> bool:
 		apply_image()
 	
 	card.take_over_path(edit_path)
-
+	
 	if ResourceSaver.save(card, edit_path) != OK:
 		push_error("CardBuilder: Failed saving " + edit_path)
 		return false
-
+	
 	EditorInterface.get_resource_filesystem().update_file(edit_path)
 	print("Successfully saved changes to " + card.card_name)
 	return true

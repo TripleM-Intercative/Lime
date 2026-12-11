@@ -3,6 +3,7 @@ class_name CardEffect
 extends Resource
 
 var card_type: Enums.CardType = Enums.CardType.None
+@export var on_hit: bool = false
 
 func apply(_target: LEntity) -> void:
 	pass

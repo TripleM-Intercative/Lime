@@ -7,6 +7,7 @@ extends Resource
 @export var heat_cost: Enums.HeatCost = Enums.HeatCost.NoCost
 @export var heat_cost_amount: int = 0
 @export var exhausted_on_use: bool = false
+@export var weapon: Script = null
 @export var target_cells: Array[Vector2i] = []
 @export var range_type: Enums.RangeType = Enums.RangeType.AOE
 @export var card_range: int = 0

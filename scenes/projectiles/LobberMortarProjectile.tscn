@@ -2,11 +2,19 @@
 
 [ext_resource type="Script" uid="uid://dvshempgqb55w" path="res://scripts/entities/props/projectiles/l_parabolic_arc_projectile.gd" id="1_n7yxp"]
 [ext_resource type="Texture2D" uid="uid://g3nrqct4mjo8" path="res://assets/images/test_heat_icon.png" id="2_qmhbu"]
+[ext_resource type="Script" uid="uid://b8bq4si5or17t" path="res://scripts/data/l_payload.gd" id="2_weji6"]
+[ext_resource type="Script" uid="uid://c21cqb5exwenx" path="res://scripts/data/l_damage_payload.gd" id="3_gjslb"]
+
+[sub_resource type="Resource" id="Resource_ny4kl"]
+script = ExtResource("3_gjslb")
+amount = 20.0
+metadata/_custom_type_script = "uid://c21cqb5exwenx"
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_f5ddx"]
 
 [node name="LobberMortarProjectile" type="Area2D" unique_id=496025116]
 script = ExtResource("1_n7yxp")
+payloads = Array[ExtResource("2_weji6")]([SubResource("Resource_ny4kl")])
 metadata/_custom_type_script = "uid://dvshempgqb55w"
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1078485703]

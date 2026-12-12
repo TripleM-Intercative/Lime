@@ -31,10 +31,13 @@ var move_to_pos: Vector2 = Vector2.ZERO
 var current_cell: Vector2i = Vector2i.ZERO:
 	get = _get_current_cell
 
-
-func submit_payload(_payload: LDamagePayload) -> void:
-	if _payload is LDamagePayload: # For future if we want more payload types
-		health_component.apply_damage(_payload.amount)
+func submit_payload(_payloads: Array[LPayload]) -> void:
+	for payload in _payloads:
+		if payload is LDamagePayload: # For future if we want more payload types
+			health_component.apply_damage(payload.amount)
+		if payload is LEffectsPayload:
+			for effect in payload.effects:
+				effect.apply(self)
 
 func _ready() -> void:
 

@@ -17,7 +17,10 @@ var edit_path: String = ""
 var new_image_path: String = ""
 var texture_rect: TextureRect
 var effects_list: VBoxContainer
+var weapon_input: VBoxContainer
+var range_type_input: VBoxContainer
 var grid_edit_button: Button
+var on_hit_fields: Dictionary = {}
 
 var card_list: ItemList
 var found_cards: Array[Dictionary]
@@ -235,7 +238,10 @@ func show_card_form(card_res: BaseCardRes, path: String):
 	card = card_res
 	edit_path = path
 	new_image_path = ""
+	weapon_input = null
+	range_type_input = null
 	grid_edit_button = null
+	on_hit_fields.clear()
 
 	clear_content()
 	create_name_input()
@@ -244,11 +250,13 @@ func show_card_form(card_res: BaseCardRes, path: String):
 	create_heat_input()
 	create_card_range_input()
 	create_exhaust_input()
+	create_weapon_mode_switch()
 	create_weapon_input()
 	create_range_type_input()
 	create_grid_selector_input()
 	create_effects_input()
 	create_form_buttons()
+	_update_weapon_mode_ui()
 
 func create_name_input():
 	var name_field: LineEdit = LineEdit.new()
@@ -292,7 +300,7 @@ func _on_load_image_button_pressed():
 	file_dialog.popup_centered(Vector2i(600, 400))
 
 func create_range_type_input():
-	var range_type_input: VBoxContainer = Utils.create_dropdown_input_with_enum(Enums.RangeType, "Range Type", _on_range_type_changed)
+	range_type_input = Utils.create_dropdown_input_with_enum(Enums.RangeType, "Range Type", _on_range_type_changed)
 	(range_type_input.get_child(Utils.VALUE_CHILD_INDEX) as OptionButton).select(card.range_type)
 	content.add_child(range_type_input)
 
@@ -310,7 +318,7 @@ func _on_base_rarity_changed(new_rarity: Enums.Rarity):
 
 func _update_grid_edit_button():
 	if grid_edit_button:
-		grid_edit_button.visible = card.range_type == Enums.RangeType.AOE
+		grid_edit_button.visible = card.is_orbital and card.range_type == Enums.RangeType.AOE
 
 func create_card_range_input():
 	var range_input: HBoxContainer = Utils.create_int_input_field("Card Range",
@@ -348,8 +356,34 @@ func create_exhaust_input():
 	(exhaust_input.get_child(Utils.VALUE_CHILD_INDEX) as CheckBox).set_pressed_no_signal(card.exhausted_on_use)
 	content.add_child(exhaust_input)
 
+func create_weapon_mode_switch():
+	var mode_switch: HBoxContainer = Utils.create_switch_input("Weapon", "Orbital", _on_weapon_mode_changed, card.is_orbital)
+	content.add_child(mode_switch)
+
+func _on_weapon_mode_changed(is_orbital: bool):
+	card.is_orbital = is_orbital
+	_update_weapon_mode_ui()
+
+func _update_weapon_mode_ui():
+	var is_weapon: bool = !card.is_orbital
+	
+	if weapon_input:
+		weapon_input.visible = is_weapon
+	if range_type_input:
+		range_type_input.visible = card.is_orbital
+	_update_grid_edit_button()
+	
+	if card.is_orbital:
+		for effect: CardEffect in card.effects:
+			effect.on_hit = false
+	
+	for field: Control in on_hit_fields.values():
+		field.visible = is_weapon
+		if card.is_orbital:
+			(field.get_child(Utils.VALUE_CHILD_INDEX) as CheckBox).set_pressed_no_signal(false)
+
 func create_weapon_input():
-	var weapon_input: VBoxContainer = Utils.create_dropdown_input_with_subclasses(LWeaponComponent,"Weapon",
+	weapon_input = Utils.create_dropdown_input_with_subclasses(LWeaponComponent,"Weapon",
 	func(value: Script): card.weapon = value,card.weapon)
 	content.add_child(weapon_input)
 
@@ -433,6 +467,7 @@ func create_effect_entry(effect: CardEffect):
 	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	var remove_button: Button = _create_button("X", func():
 		card.effects.erase(effect)
+		on_hit_fields.erase(effect)
 		effects_list.remove_child(entry)
 		entry.queue_free()
 		update_effect_separators())
@@ -444,6 +479,12 @@ func create_effect_entry(effect: CardEffect):
 		if prop["usage"] & PROPERTY_USAGE_SCRIPT_VARIABLE and prop["usage"] & PROPERTY_USAGE_EDITOR:
 			var field: Control = create_property_field(effect, prop)
 			if field:
+				if prop["name"] == "on_hit":
+					on_hit_fields[effect] = field
+					field.visible = !card.is_orbital
+					if card.is_orbital:
+						effect.on_hit = false
+						(field.get_child(Utils.VALUE_CHILD_INDEX) as CheckBox).set_pressed_no_signal(false)
 				box.add_child(field)
 	
 	effects_list.add_child(entry)

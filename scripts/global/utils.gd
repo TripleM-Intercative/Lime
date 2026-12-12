@@ -171,6 +171,25 @@ static func create_dropdown_input_with_subclasses(base_class: Script, text: Stri
 	container.add_child(dropdown)
 	return container
 
+static func create_switch_input(left_text: String, right_text: String, on_value_changed: Callable, initial_value: bool = false) -> HBoxContainer:
+	var container: HBoxContainer = HBoxContainer.new()
+	var left_label: Label = Label.new()
+	var switch: CheckButton = CheckButton.new()
+	var right_label: Label = Label.new()
+	
+	left_label.text = left_text
+	right_label.text = right_text
+	switch.set_pressed_no_signal(initial_value)
+	switch.toggled.connect(on_value_changed)
+	
+	switch.ready.connect(func():
+		switch.add_theme_icon_override("unchecked", switch.get_theme_icon("checked_mirrored")))
+	
+	container.add_child(left_label)
+	container.add_child(switch)
+	container.add_child(right_label)
+	return container
+
 static func create_int_input_field(text: String, on_value_changed: Callable) -> HBoxContainer:
 	var container: HBoxContainer = HBoxContainer.new()
 	var input_text: Label = Label.new()

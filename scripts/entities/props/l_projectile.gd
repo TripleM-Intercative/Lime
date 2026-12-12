@@ -1,7 +1,8 @@
 class_name LProjectile
 extends LProp
 
-@export var payload: LDamagePayload
+@export var payloads: Array[LPayload]
+
 var m_gunner
 
 func _enter_tree() -> void:
@@ -19,7 +20,7 @@ func _on_collide(_other: Area2D) -> void:
 		return # Projectiles should not be able to hit the gunman
 
 	if collided is LEntity:
-		collided.submit_payload(payload)
+		collided.submit_payload(payloads)
 		queue_free()
 
 func _on_impact() -> void:

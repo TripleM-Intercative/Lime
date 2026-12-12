@@ -17,7 +17,7 @@ var can_activate: bool = false
 var target_cells: Array[Vector2i]
 
 var gamble_active: bool = false
-var weapon: Node
+var weapon: LWeaponComponent
 
 func _init() -> void:
 	card_visual = CARD_VISUAL_SCENE.instantiate() as CardVisual
@@ -40,6 +40,8 @@ func _ready() -> void:
 		target_cells.append(Vector2i.ZERO)
 	for effect in card_data.effects:
 		effect.init_effect(self)
+	if card_data.weapon:
+		weapon = card_data.weapon.new()
 
 func _process(_delta: float) -> void:
 	if card_visual.is_clicked:

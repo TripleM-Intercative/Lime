@@ -1,4 +1,4 @@
 class_name LDamagePayload
-extends Resource
+extends LPayload
 
 @export var amount: float

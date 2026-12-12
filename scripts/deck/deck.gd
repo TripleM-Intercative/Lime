@@ -36,6 +36,15 @@ var draw_deck_img: TextureRect
 var discard_pile_img: TextureRect
 var deck_animator: DeckAnimator
 
+static var instance: Deck
+
+func _enter_tree() -> void:
+	instance = self
+
+func _exit_tree() -> void:
+	if instance == self:
+		instance = null
+
 func _init() -> void:
 	set_up_card_pool()
 
@@ -55,7 +64,6 @@ func init_card_deck() -> void:
 	deck_animator.set_deck_count(discard_pile_img, discard_pile.size())
 	setup_deck_container()
 	draw_cards(DEFAULT_HAND_SIZE)
-	organize_hand.call_deferred()
 
 func setup_deck_container() -> void:
 	hand_container = $deck_container/hand_container
@@ -75,8 +83,6 @@ func create_new_card(data: BaseCardRes) -> CardBase:
 	return new_card
 
 func _handel_used_card(card: CardBase):
-	for effect in card.card_data.effects:
-		effect.do_deck_operation(self)
 	move_card_to_discard_pile(card)
 
 func _on_card_returned_to_hand(_card: CardBase = null) -> void:
@@ -96,12 +102,13 @@ func organize_hand() -> void:
 	var old_visual_pos: Dictionary = {}
 	for card in current_hand:
 		old_visual_pos[card] = spawn_positions.get(card, card.card_visual.get_visual_global_pos())
-	spawn_positions.clear()
 	
 	var spacing: float = calculate_card_spacing(current_hand.size())
 	hand_container.add_theme_constant_override("separation", roundi(spacing - card_size.x))
 	hand_container.queue_sort()
 	await hand_container.sort_children
+	
+	spawn_positions.clear()
 	
 	var center_index: float = (current_hand.size() - 1) / 2.0
 	for index in current_hand.size():
@@ -163,9 +170,13 @@ func return_cards_from_discard(amount: int) -> void:
 	organize_hand()
 
 func draw_cards(amount: int) -> void:
+	var drew_card: bool = false
 	while amount > 0 && !draw_deck.is_empty():
 		add_card_to_hand(draw_deck.pop_back())
 		amount -= 1
+		drew_card = true
+	if drew_card:
+		organize_hand()
 	if amount <= 0:
 		return
 	if reshuffling_cards.is_empty():
@@ -255,4 +266,3 @@ func on_shuffle_finished():
 	var amount: int = pending_draws
 	pending_draws = 0
 	draw_cards(amount)
-	organize_hand()

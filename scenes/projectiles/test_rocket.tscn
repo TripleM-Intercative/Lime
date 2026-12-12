@@ -1,19 +1,33 @@
 [gd_scene format=3 uid="uid://dafmbnlpdxwi3"]
 
 [ext_resource type="Script" uid="uid://cpw7jvl2dcuwj" path="res://scripts/entities/props/projectiles/l_homing_projectile.gd" id="1_atr8g"]
+[ext_resource type="Script" uid="uid://b8bq4si5or17t" path="res://scripts/data/l_payload.gd" id="2_asp56"]
 [ext_resource type="Texture2D" uid="uid://g3nrqct4mjo8" path="res://assets/images/test_heat_icon.png" id="2_uhg18"]
 [ext_resource type="Script" uid="uid://c21cqb5exwenx" path="res://scripts/data/l_damage_payload.gd" id="2_wmb7a"]
+[ext_resource type="Script" uid="uid://coxyr1en15sn2" path="res://scripts/effects/card_effect.gd" id="4_ykiaj"]
+[ext_resource type="Script" uid="uid://drbgia41exdyq" path="res://scripts/effects/card_draw.gd" id="5_1gusp"]
+[ext_resource type="Script" uid="uid://cge7gbkkgpbmr" path="res://scripts/data/l_effects_payload.gd" id="6_754li"]
 
-[sub_resource type="Resource" id="Resource_mpois"]
+[sub_resource type="Resource" id="Resource_a77p0"]
 script = ExtResource("2_wmb7a")
-amount = 100.0
+amount = 20.0
 metadata/_custom_type_script = "uid://c21cqb5exwenx"
+
+[sub_resource type="Resource" id="Resource_ol2bk"]
+script = ExtResource("5_1gusp")
+draw_amount = 1
+metadata/_custom_type_script = "uid://drbgia41exdyq"
+
+[sub_resource type="Resource" id="Resource_62htl"]
+script = ExtResource("6_754li")
+effects = Array[ExtResource("4_ykiaj")]([SubResource("Resource_ol2bk")])
+metadata/_custom_type_script = "uid://cge7gbkkgpbmr"
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_f5ddx"]
 
 [node name="TestRocket" type="Area2D" unique_id=1066577844]
 script = ExtResource("1_atr8g")
-payload = SubResource("Resource_mpois")
+payloads = Array[ExtResource("2_asp56")]([SubResource("Resource_a77p0"), SubResource("Resource_62htl")])
 metadata/_custom_type_script = "uid://cpw7jvl2dcuwj"
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=579514305]

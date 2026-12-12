@@ -7,10 +7,10 @@ extends CardEffect
 func _init() -> void:
 	card_type = Enums.CardType.Utility
 
-func do_deck_operation(_deck: Deck):
-	if !_deck:
-		return
-	_deck.draw_cards(draw_amount)
+func apply(_target: LEntity) -> void:
+	if Deck.instance:
+		print("Draw Card")
+		Deck.instance.draw_cards(draw_amount)
 
 func get_description() -> String:
 	return "Draw %s cards." % [highlight(draw_amount)]

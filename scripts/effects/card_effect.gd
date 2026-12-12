@@ -11,9 +11,6 @@ func apply(_target: LEntity) -> void:
 func get_description() -> String:
 	return ""
 
-func do_deck_operation(_deck: Deck):
-	pass
-
 func highlight(value, color: Variant = null) -> String:
 	var text_color: Color
 	

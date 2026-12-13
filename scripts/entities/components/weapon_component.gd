@@ -23,8 +23,6 @@ enum WeaponType {
 # Seconds of usage when used as a Beam
 @export var capacity: float = 10
 
-@export var payload: LDamagePayload
-
 var m_active: bool = false
 
 var m_remaining_cap: float

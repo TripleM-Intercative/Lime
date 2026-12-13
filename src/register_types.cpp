@@ -1,12 +1,9 @@
 #include "register_types.h"
 
-#include "editor/build_lime_btn.hpp"
 #include "interpol/interpolation_system.h"
 #include "gdexample.h"
 
-
 #include <gdextension_interface.h>
-#include <godot_cpp/classes/editor_plugin.hpp>
 #include <godot_cpp/core/class_db.hpp>
 #include <godot_cpp/core/defs.hpp>
 #include <godot_cpp/godot.hpp>
@@ -15,24 +12,16 @@ using namespace godot;
 
 void initialize_lime_module(ModuleInitializationLevel p_level)
 {
-	if ( p_level == MODULE_INITIALIZATION_LEVEL_SCENE ) {
-		GDREGISTER_CLASS(GDExample);
-		GDREGISTER_CLASS(LInterpolationSystem);
+	if ( p_level != MODULE_INITIALIZATION_LEVEL_SCENE ) {
+		return;
 	}
 
-
-	if ( p_level == MODULE_INITIALIZATION_LEVEL_EDITOR ) {
-		GDREGISTER_INTERNAL_CLASS(LimeToolbarPlugin);
-		EditorPlugins::add_by_type<LimeToolbarPlugin>();
-	}
+	GDREGISTER_CLASS(GDExample);
+	GDREGISTER_CLASS(LInterpolationSystem);
 }
 
 void uninitialize_lime_module(ModuleInitializationLevel p_level)
 {
-	if ( p_level == MODULE_INITIALIZATION_LEVEL_EDITOR ) {
-		EditorPlugins::remove_by_type<LimeToolbarPlugin>();
-	}
-
 	if ( p_level != MODULE_INITIALIZATION_LEVEL_SCENE ) {
 		return;
 	}

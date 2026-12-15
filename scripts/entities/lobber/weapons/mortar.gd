@@ -17,19 +17,25 @@ func _fire() -> void:
 	var player: LPlayer = LPlayer.instance
 	assert(player, "No player instance found")
 
-	proj.setup_arc(player.current_cell, global_position, arc_height, flight_time)
+	var target_cell: Vector2i = player.current_cell
+
+	proj.setup_arc(target_cell, global_position, arc_height, flight_time)
 	add_child(proj)
 
 	# Telegraph
 
 	var highlight_id: StringName = StringName("swarm_rockets_%d" % get_instance_id())
+	var highlighted_cells: Array[Vector2i] = []
+	highlighted_cells = MapManager.get_bordering_cells(target_cell, proj.area_of_impact)
 
 	cell_drawer = m_resolve_cell_drawer()
-	#if cell_drawer:
-		#cell_drawer.set_highlight(highlight_id)
+	if cell_drawer:
+		cell_drawer.set_highlight(highlight_id, highlighted_cells, telegraph_outline_color, telegraph_line_width, telegraph_fill_color)
 
 	proj.impact.connect(
 		func():
+			if cell_drawer:
+				cell_drawer.remove_highlight(highlight_id)
 			pass
 	)
 

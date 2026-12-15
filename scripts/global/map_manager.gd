@@ -44,15 +44,18 @@ func is_valid_cell(cell: Vector2i) -> bool:
 func cell_to_world(cell: Vector2i) -> Vector2:
 	return current_map.to_global(current_map.map_to_local(cell))
 
+func world_to_cell(world: Vector2) -> Vector2i:
+	return current_map.map_to_local(current_map.to_local(world))
+
 func get_tile_data(cell: Vector2i) -> TileData:
 	if has_map():
 		return current_map.get_cell_tile_data(cell)
 	else:
 		return null
-	
+
 func get_hovered_cell() -> Vector2i:
 	return hovered_cell
-	
+
 func get_cells_in_range(cell_offsets: Array[Vector2i]) -> Array[Vector2i]:
 	var target_cells: Array[Vector2i] = []
 	for offset in cell_offsets:
@@ -111,7 +114,7 @@ func get_nearest_unit_in_range(center: Vector2i, radius: int, ignore_faction_id:
 		if dist < nearest_dist:
 			nearest_dist = dist
 			nearest_entity = entity
-	
+
 	return nearest_entity
 
 

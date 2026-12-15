@@ -27,4 +27,4 @@ func _process(delta: float) -> void:
 	m_sprite.position.y = -height
 
 	if t >= 1.0:
-		_on_impact()
+		super._on_impact()

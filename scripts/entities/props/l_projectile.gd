@@ -40,7 +40,8 @@ func _on_collide(_other: Area2D) -> void:
 		queue_free()
 
 func _on_impact() -> void:
-	for entity in m_gunner.path_manager.get_entities_in_radius_at_cell(m_target_pos, area_of_impact):
+	# TODO: fix this shit
+	for entity in m_gunner.path_manager.get_entities_in_radius_at_cell(MapManager.world_to_cell(m_target_pos), area_of_impact):
 		entity.type.submit_payload(payloads)
 	impact.emit()
 	queue_free()

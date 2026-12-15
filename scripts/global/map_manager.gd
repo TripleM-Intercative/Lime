@@ -89,6 +89,31 @@ func get_entities_in_cells(cells: Array[Vector2i]) -> Array[LEntity]:
 			found_entities.append(entity.type)
 	return found_entities
 
+func get_bordering_cells(center: Vector2i, radius: int) -> Array[Vector2i]:
+	var cells: Array[Vector2i] = []
+	for x: int in range(-radius, radius + 1):
+		for y: int in range(-radius, radius + 1):
+			cells.append(center + Vector2i(x, y))
+	return cells
+
+func get_nearest_unit_in_range(center: Vector2i, radius: int, ignore_faction_id: int = -1,) -> LEntity:
+	var nearest_entity: LEntity = null
+	var nearest_dist: float = INF
+	var cells: Array[Vector2i] = get_bordering_cells(center, radius)
+	for entity: LEntity in get_entities_in_cells(cells):
+		if !entity:
+			continue
+		if ignore_faction_id != -1 && entity.faction_id == ignore_faction_id:
+			continue
+		if !(entity is LUnit):
+			continue
+		var dist: float = entity.current_cell.distance_to(center)
+		if dist < nearest_dist:
+			nearest_dist = dist
+			nearest_entity = entity
+	
+	return nearest_entity
+
 
 func _has_overlapping_cells(origin: Vector2i, size: int, cells: Array[Vector2i]) -> bool:
 	for x in range(size):

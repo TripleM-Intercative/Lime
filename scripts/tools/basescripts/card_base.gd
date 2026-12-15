@@ -15,7 +15,7 @@ var card_visual: CardVisual
 var base_z_index: int
 var is_held: bool = false
 var can_activate: bool = false
-var is_lock_on: bool = false
+var is_lock_on: bool = true
 var target_cells: Array[Vector2i]
 
 var gamble_active: bool = false
@@ -59,7 +59,10 @@ func _process(_delta: float) -> void:
 		if can_activate:
 			if is_lock_on:
 				MapManager.clear_highlight()
-				target_entity = get_nearest_target_in_range()
+				if LPlayer.instance:
+					target_entity = MapManager.get_nearest_unit_in_range(MapManager.get_hovered_cell(), LOCK_ON_SEARCH_RADIUS, LPlayer.instance.faction_id)
+				else:
+					target_entity = null
 				MapManager.set_lock_on_target(target_entity, is_in_range())
 			else:
 				MapManager.clear_lock_on()
@@ -176,27 +179,3 @@ func is_in_range() -> bool:
 		target_pos = target_entity.current_cell
 	var dis: float = player_pos.distance_to(target_pos)
 	return dis <= float(card_data.card_range)
-
-func get_lock_on_cells(center: Vector2i) -> Array[Vector2i]:
-	var cells: Array[Vector2i] = []
-	for x: int in range(-LOCK_ON_SEARCH_RADIUS, LOCK_ON_SEARCH_RADIUS + 1):
-		for y: int in range(-LOCK_ON_SEARCH_RADIUS, LOCK_ON_SEARCH_RADIUS + 1):
-			cells.append(center + Vector2i(x, y))
-	return cells
-
-func get_nearest_target_in_range() -> LEntity:
-	if !LPlayer.instance:
-		return null
-	var nearest_entity: LEntity = null
-	var nearest_dist: float = INF
-	var hovered_cell: Vector2i = MapManager.get_hovered_cell()
-	var cells: Array[Vector2i] = get_lock_on_cells(hovered_cell)
-	for entity: LEntity in MapManager.get_entities_in_cells(cells):
-		if !is_instance_valid(entity) || entity.faction_id == LPlayer.instance.faction_id || !(entity is LUnit):
-			continue
-		var dist: float = entity.current_cell.distance_to(hovered_cell)
-		if dist < nearest_dist:
-			nearest_dist = dist
-			nearest_entity = entity
-	
-	return nearest_entity

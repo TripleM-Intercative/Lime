@@ -24,11 +24,14 @@ func _update(_delta: float) -> void:
 		parent.deactivate_all_weapons()
 		return
 
-	if parent.path_manager.is_entity_near_obstacle(parent.path_manager_id, 2):
-		parent.set_weapon_active(parent.get_secondary_weapon(), true)
+	var player: LPlayer = LPlayer.instance
+	if !player:
 		return
 
-	parent.set_weapon_active(parent.get_primary_weapon(),!parent.is_stunned, target_dist)
+	if player.path_manager.is_entity_near_obstacle(player.path_manager_id, 2):
+		parent.set_weapon_active(parent.get_secondary_weapon(), !parent.is_stunned)
+	else:
+		parent.set_weapon_active(parent.get_primary_weapon(), !parent.is_stunned, target_dist)
 
 func _physics_update(_delta: float) -> void:
 	pass

@@ -8,6 +8,18 @@
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_c1fuu"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5u6hq"]
+content_margin_left = 2.0
+content_margin_top = 2.0
+content_margin_right = 2.0
+content_margin_bottom = 2.0
+bg_color = Color(1, 0, 0, 0.4509804)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+corner_detail = 6
+
 [node name="Player" type="Node2D" unique_id=1969356312]
 script = ExtResource("2_dqkch")
 
@@ -32,3 +44,12 @@ metadata/_custom_type_script = "uid://dwvxtq8wy2hfx"
 [node name="LWeaponComponent" type="Node2D" parent="." unique_id=1116664340]
 script = ExtResource("5_5u6hq")
 metadata/_custom_type_script = "uid://dh2fnavo5snuo"
+
+[node name="HealthBar" type="ProgressBar" parent="." unique_id=1810666456]
+offset_left = -22.0
+offset_top = -25.0
+offset_right = 22.0
+offset_bottom = -21.0
+theme_override_styles/fill = SubResource("StyleBoxFlat_5u6hq")
+value = 7.03
+show_percentage = false

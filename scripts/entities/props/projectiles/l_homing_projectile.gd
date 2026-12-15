@@ -15,39 +15,16 @@ extends LProjectile
 @export var resp_max: float = 1.5
 
 var interp: LInterpolationSystem = LInterpolationSystem.new()
-var target: LEntity
 var vel: Vector2 = Vector2.ZERO
-var prev_target_pos: Vector2 = Vector2.ZERO
 
-var m_tracking_entity: bool = false
-var m_has_target_pos: bool = false
-var m_target_pos: Vector2 = Vector2.ZERO
-var m_has_custom_start: bool = false
 var m_start_pos: Vector2 = Vector2.ZERO
 var m_elapsed_time: float = 0.0
 var m_detonated: bool = false
 
-func setup(_target: LEntity = null) -> void:
-	target = _target
-	m_tracking_entity = is_instance_valid(_target)
-	m_has_target_pos = false
-	if m_tracking_entity:
-		prev_target_pos = target.global_position
-
-func setup_position(_target_pos: Vector2, _start_pos: Vector2 = Vector2.INF) -> void:
-	target = null
-	m_tracking_entity = false
-	m_has_target_pos = true
-	m_target_pos = _target_pos
-	prev_target_pos = _target_pos
-	if _start_pos.is_finite():
-		m_has_custom_start = true
-		m_start_pos = _start_pos
-
 func _ready() -> void:
 	super._ready()
 
-	var spawn_pos: Vector2 = m_start_pos if m_has_custom_start else global_position
+	var spawn_pos: Vector2 = m_parent_weapon.global_position if is_instance_valid(m_parent_weapon) else global_position
 	top_level = true
 	global_position = spawn_pos
 
@@ -101,6 +78,21 @@ func _physics_process(delta: float) -> void:
 			_on_impact()
 
 func _on_collide(_other: Area2D) -> void:
+	if !collide_on_overlap:
+		return
+	m_try_hit_area(_other)
+
+func _on_impact() -> void:
+	if m_detonated:
+		return
+	for area: Area2D in get_overlapping_areas():
+		m_try_hit_area(area)
+		if m_detonated:
+			return
+	m_detonated = true
+	super._on_impact()
+
+func m_try_hit_area(_other: Area2D) -> void:
 	if m_detonated:
 		return
 	var collided: Node = _other.get_parent()
@@ -110,13 +102,3 @@ func _on_collide(_other: Area2D) -> void:
 		m_detonated = true
 		collided.submit_payload(payloads)
 		queue_free()
-
-func _on_impact() -> void:
-	if m_detonated:
-		return
-	for area: Area2D in get_overlapping_areas():
-		_on_collide(area)
-		if m_detonated:
-			return
-	m_detonated = true
-	super._on_impact()

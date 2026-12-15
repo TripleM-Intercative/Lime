@@ -5,13 +5,12 @@ var m_arc_height: float
 var m_flight_time: float
 
 var m_start_pos: Vector2
-var m_target_pos: Vector2
 var elapsed_time: float = 0.0
 
 var m_sprite: Sprite2D
 
-func setup(target_cell: Vector2i, start_pos: Vector2, arc_height: float, flight_time: float) -> void:
-	m_target_pos = target_cell
+func setup_arc(target_cell: Vector2i, start_pos: Vector2, arc_height: float, flight_time: float) -> void:
+	m_target_pos = MapManager.cell_to_world(target_cell)
 	m_sprite = find_child("Sprite2D")
 	m_arc_height = arc_height
 	m_flight_time = flight_time

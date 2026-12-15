@@ -15,6 +15,7 @@ metadata/_custom_type_script = "uid://c21cqb5exwenx"
 [node name="LobberMortarProjectile" type="Area2D" unique_id=496025116]
 script = ExtResource("1_n7yxp")
 payloads = Array[ExtResource("2_weji6")]([SubResource("Resource_ny4kl")])
+area_of_impact = 1
 metadata/_custom_type_script = "uid://dvshempgqb55w"
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1078485703]

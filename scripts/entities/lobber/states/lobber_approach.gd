@@ -10,16 +10,13 @@ func _enter() -> void:
 
 func _exit() -> void:
 	if parent:
-		parent.set_weapons_active(false)
+		parent.deactivate_all_weapons()
 
 func _update(_delta: float) -> void:
 	var desired_state: StringName = m_sm.get_desired_combat_state()
 	if desired_state != &"LobberApproach":
 		transitioned.emit(self, desired_state)
 		return
-
-	# var target_dist: float = parent.get_distance_to_entity(m_sm.m_current_target)
-	# parent.set_weapons_active(!parent.is_stunned, target_dist)
 
 	if parent.can_move && !parent.is_stunned:
 		var next_cell: Vector2i = parent.calculate_approach_step(m_sm.m_current_target)

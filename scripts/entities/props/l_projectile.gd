@@ -1,10 +1,21 @@
 class_name LProjectile
 extends LProp
 
+signal impact
+
 @export var payloads: Array[LPayload]
 @export var collide_on_overlap: bool = true
+@export var area_of_impact: int = 0
 
-var m_gunner
+var m_gunner: LEntity
+
+var m_tracking_entity: bool = false
+var m_has_target_pos: bool = false
+var prev_target_pos: Vector2 = Vector2.ZERO
+var target: LEntity
+var m_target_pos: Vector2 = Vector2.ZERO
+
+var m_parent_weapon: LWeaponComponent
 
 func _enter_tree() -> void:
 	var par = get_parent()
@@ -25,7 +36,27 @@ func _on_collide(_other: Area2D) -> void:
 
 	if collided is LEntity:
 		collided.submit_payload(payloads)
+		impact.emit()
 		queue_free()
 
 func _on_impact() -> void:
+	for entity in m_gunner.path_manager.get_entities_in_radius_at_cell(m_target_pos, area_of_impact):
+		entity.type.submit_payload(payloads)
+	impact.emit()
 	queue_free()
+
+func setup_e(_weapon: LWeaponComponent, _target: LEntity = null) -> void:
+	m_parent_weapon = _weapon
+	target = _target
+	m_tracking_entity = is_instance_valid(_target)
+	m_has_target_pos = false
+	if m_tracking_entity:
+		prev_target_pos = target.global_position
+
+func setup_p(_weapon: LWeaponComponent, _target_pos: Vector2) -> void:
+	m_parent_weapon = _weapon
+	target = null
+	m_tracking_entity = false
+	m_has_target_pos = true
+	m_target_pos = _target_pos
+	prev_target_pos = _target_pos

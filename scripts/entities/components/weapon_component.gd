@@ -1,6 +1,8 @@
 class_name LWeaponComponent
 extends Node2D
 
+signal out_of_ammo
+
 enum WeaponType {
 	SALVE = 0,
 	SINGLE_SHOT,
@@ -10,7 +12,7 @@ enum WeaponType {
 
 @export var key: StringName
 @export var w_range: float
-@export var projectile: PackedScene
+@export var projectile_template: PackedScene
 @export var type: WeaponType:
 	set(value):
 		if value == type: return
@@ -62,6 +64,7 @@ func _physics_process(delta: float) -> void:
 			_fire()
 			while m_cycle_round(delta):
 				_fire()
+			out_of_ammo.emit()
 			deactivate()
 		return
 
@@ -70,6 +73,7 @@ func _physics_process(delta: float) -> void:
 		_fire()
 		# Next Round
 		if !m_cycle_round(delta):
+			out_of_ammo.emit()
 			deactivate()
 
 func m_cycle_round(delta: float) -> bool:

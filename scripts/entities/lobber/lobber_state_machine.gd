@@ -4,6 +4,8 @@ extends StateMachine
 var m_current_target: LEntity
 var m_lobber: Lobber
 
+@export var debug_label: Label
+
 func _ready() -> void:
 	super._ready()
 	m_lobber = parent as Lobber
@@ -141,3 +143,8 @@ func m_find_hostile_in_view(lobber_cell: Vector2i, lobber_size: int) -> LUnit:
 			best_target = LPlayer.instance
 
 	return best_target
+
+func _on_state_changed(old: State, new: StringName) -> void:
+	super._on_state_changed(old, new)
+	if debug_label:
+		debug_label.text = new

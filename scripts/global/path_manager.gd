@@ -658,5 +658,32 @@ func get_entities_in_radius(id: int, radius: float) -> Array[Structs.Entity]:
 
 	return entities
 
+func get_entities_in_radius_at_cell(cell: Vector2i, radius: float) -> Array[Structs.Entity]:
+	var entities: Array[Structs.Entity] = []
+
+	if radius < 0.0 || is_nan(radius):
+		return entities
+
+	var radius_sq: float = radius * radius
+	var distances_sq: Dictionary[Structs.Entity, float] = {}
+
+	for entity: Structs.Entity in m_entities.values():
+		var rect_min: Vector2i = entity.pos
+		var rect_max: Vector2i = entity.pos + Vector2i(entity.size - 1, entity.size - 1)
+
+		var dx: int = cell.x - clampi(cell.x, rect_min.x, rect_max.x)
+		var dy: int = cell.y - clampi(cell.y, rect_min.y, rect_max.y)
+		var dist_sq: float = float(dx * dx + dy * dy)
+
+		if dist_sq <= radius_sq:
+			entities.append(entity)
+			distances_sq[entity] = dist_sq
+
+	entities.sort_custom(func(a: Structs.Entity, b: Structs.Entity) -> bool:
+		return distances_sq[a] < distances_sq[b]
+	)
+
+	return entities
+
 func get_registerd_entitis() -> Dictionary:
 	return m_entities

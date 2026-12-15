@@ -69,7 +69,8 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed(&"test_attack"):
 		print("ATTTACK")
 		var rocket := test_rocket.instantiate()
-		rocket.setup(get_parent().find_child("Lobber"))
+		var player_weapon: LWeaponComponent = weapons[0] if !weapons.is_empty() else null
+		rocket.setup_e(player_weapon, get_parent().find_child("Lobber"))
 		add_child(rocket)
 
 func _process(delta: float) -> void:

@@ -30,9 +30,10 @@ corner_radius_bottom_right = 6
 corner_radius_bottom_left = 6
 corner_detail = 6
 
-[node name="Lobber" type="Node2D" unique_id=1276221416 node_paths=PackedStringArray("m_primary_weapon")]
+[node name="Lobber" type="Node2D" unique_id=1276221416 node_paths=PackedStringArray("m_primary_weapon", "m_secondary_weapon")]
 script = ExtResource("2_41eyd")
 m_primary_weapon = NodePath("SwarmRockets")
+m_secondary_weapon = NodePath("Mortar")
 movement_duration = 3.0
 reaction_field_radius = 5.0
 area_of_view_radius = 60.0
@@ -52,8 +53,9 @@ shape = SubResource("RectangleShape2D_svysr")
 script = ExtResource("5_kcvr8")
 metadata/_custom_type_script = "uid://dwvxtq8wy2hfx"
 
-[node name="StateMachine" type="Node" parent="." unique_id=666352180 node_paths=PackedStringArray("initial_state")]
+[node name="StateMachine" type="Node" parent="." unique_id=666352180 node_paths=PackedStringArray("debug_label", "initial_state")]
 script = ExtResource("3_u3lgj")
+debug_label = NodePath("../Label")
 initial_state = NodePath("LobberIdle")
 
 [node name="LobberIdle" type="Node" parent="StateMachine" unique_id=677687821]
@@ -81,16 +83,16 @@ script = ExtResource("8_2o4y7")
 arc_height = 500.0
 key = &"lobber_mortar"
 w_range = 40.0
-projectile = ExtResource("9_heiyf")
+projectile_template = ExtResource("9_heiyf")
 type = 1
 rate_of_fire = 5.0
 capacity = 2.0
 
 [node name="SwarmRockets" type="Node2D" parent="." unique_id=1895319207]
 script = ExtResource("12_j2imp")
-key = &"lobber_swar_rockets"
+key = &"lobber_swarm_rockets"
 w_range = 40.0
-projectile = ExtResource("13_vcs3m")
+projectile_template = ExtResource("13_vcs3m")
 type = 3
 rate_of_fire = 5.0
 metadata/_custom_type_script = "uid://diycfne828vs8"
@@ -109,3 +111,12 @@ offset_bottom = -21.0
 theme_override_styles/fill = SubResource("StyleBoxFlat_2o4y7")
 value = 7.03
 show_percentage = false
+
+[node name="Label" type="Label" parent="." unique_id=1114440652]
+offset_left = -21.0
+offset_top = 19.0
+offset_right = 20.0
+offset_bottom = 33.0
+text = "Test"
+horizontal_alignment = 1
+resize_font_to_fit = true

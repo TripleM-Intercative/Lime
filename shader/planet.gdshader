@@ -85,13 +85,13 @@ mat3 rotation_from_axis(vec3 axis, float angle) {
 	vec3 normalized_axis = normalize(axis);
 	float sin_angle = sin(angle);
 	float cos_angle = cos(angle);
-    
+	
 	mat3 K = mat3(
 		vec3(0.0, normalized_axis.z, -normalized_axis.y),
 		vec3(-normalized_axis.z, 0.0, normalized_axis.x),
 		vec3(normalized_axis.y, -normalized_axis.x, 0.0)
 	);
-    
+	
 	mat3 I = mat3(1.0);
 	return I + sin_angle * K + ((1.0 - cos_angle) * (K * K));
 }
@@ -133,26 +133,26 @@ float planet_noise(vec2 uv, mat3 rot) {
 	vec3 p_max_max_max = random(vec3(cell_max.x, cell_max.y, cell_max.z), planet_seed);
 	
 	// Trilinear Interpolation
-    float x_front_bottom = mix(
+	float x_front_bottom = mix(
 		dot(p_min_min_min, xyz_fract - vec3(0,0,0)), 
 		dot(p_max_min_min, xyz_fract - vec3(1,0,0)), 
 		blur.x);
-    float x_back_bottom = mix(
+	float x_back_bottom = mix(
 		dot(p_min_max_min, xyz_fract - vec3(0,1,0)), 
 		dot(p_max_max_min, xyz_fract - vec3(1,1,0)), 
 		blur.x);
 	float xy_bottom = mix(x_front_bottom, x_back_bottom, blur.y);
-    
-    float x_front_top = mix(
+	
+	float x_front_top = mix(
 		dot(p_min_min_max, xyz_fract - vec3(0,0,1)), 
 		dot(p_max_min_max, xyz_fract - vec3(1,0,1)), 
 		blur.x);
-    float x_back_top = mix(
+	float x_back_top = mix(
 		dot(p_min_max_max, xyz_fract - vec3(0,1,1)), 
 		dot(p_max_max_max, xyz_fract - vec3(1,1,1)), 
 		blur.x);
 	float xy_top = mix(x_front_top, x_back_top, blur.y);
-    
+	
 	return mix(xy_bottom, xy_top, blur.z) * 0.8 + 0.5; // clamp values beteen 0.1 and 0.9
 }
 
@@ -194,26 +194,26 @@ float cloud_noice(vec2 uv, mat3 rot){
 	vec3 p_max_max_max = random(vec3(cell_max.x, cell_max.y, cell_max.z), cloud_seed);
 	
 	// Trilinear Interpolation
-    float x_front_bottom = mix(
+	float x_front_bottom = mix(
 		dot(p_min_min_min, xyz_fract - vec3(0,0,0)), 
 		dot(p_max_min_min, xyz_fract - vec3(1,0,0)), 
 		blur.x);
-    float x_back_bottom = mix(
+	float x_back_bottom = mix(
 		dot(p_min_max_min, xyz_fract - vec3(0,1,0)), 
 		dot(p_max_max_min, xyz_fract - vec3(1,1,0)), 
 		blur.x);
 	float xy_bottom = mix(x_front_bottom, x_back_bottom, blur.y);
-    
-    float x_front_top = mix(
+	
+	float x_front_top = mix(
 		dot(p_min_min_max, xyz_fract - vec3(0,0,1)), 
 		dot(p_max_min_max, xyz_fract - vec3(1,0,1)), 
 		blur.x);
-    float x_back_top = mix(
+	float x_back_top = mix(
 		dot(p_min_max_max, xyz_fract - vec3(0,1,1)), 
 		dot(p_max_max_max, xyz_fract - vec3(1,1,1)), 
 		blur.x);
 	float xy_top = mix(x_front_top, x_back_top, blur.y);
-    
+	
 	return mix(xy_bottom, xy_top, blur.z) * 0.8 + 0.5; // clamp values beteen 0.1 and 0.9
 }
 

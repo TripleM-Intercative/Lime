@@ -79,7 +79,7 @@ func _physics_process(delta: float) -> void:
 		m_begin_telegraph()
 
 func _fire() -> void:
-	if !projectile || !MapManager.has_map():
+	if !projectile_template || !MapManager.has_map():
 		return
 
 	var target_cell: Vector2i
@@ -110,14 +110,14 @@ func _fire() -> void:
 			randf_range(-half_scatter.y, half_scatter.y)
 		)
 
-	var instance: Node = projectile.instantiate()
+	var instance: Node = projectile_template.instantiate()
 	var rocket := instance as LHomingProjectile
 	assert(rocket, "SwarmRockets projectile must be an LHomingProjectile")
 	if !rocket:
 		instance.queue_free()
 		return
 
-	rocket.setup_position(target_world_pos, global_position)
+	rocket.setup_p(self, target_world_pos)
 	add_child(rocket)
 
 func m_begin_telegraph() -> void:

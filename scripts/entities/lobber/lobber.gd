@@ -30,7 +30,7 @@ func get_primary_weapon() -> LWeaponComponent:
 func get_secondary_weapon() -> LWeaponComponent:
 	if is_instance_valid(m_secondary_weapon):
 		return m_secondary_weapon
-	if !weapons.is_empty():
+	if weapons.size() > 1:
 		return weapons[1]
 	return null
 
@@ -53,22 +53,31 @@ func get_lose_target_radius() -> float:
 	return maxf(area_of_view_radius, reaction_field_radius + 2.0)
 
 func deactivate_all_weapons() -> void:
+	m_active_weapon = null
 	for weapon in weapons:
 		weapon.deactivate()
 
 func set_weapon_active(weapon: LWeaponComponent, active: bool, target_distance: float = -1.0) -> void:
-	if !active:
-		weapon.deactivate()
+	if !is_instance_valid(weapon):
 		return
 
-	if target_distance < 0.0 || weapon.w_range <= 0.0 || target_distance <= weapon.w_range:
-		weapon.activate()
-	else:
-		weapon.deactivate()
+	var in_range: bool = target_distance < 0.0 || weapon.w_range <= 0.0 || target_distance <= weapon.w_range
+	var should_be_active: bool = active && in_range
+
+	if !should_be_active:
+		if weapon.m_active:
+			weapon.deactivate()
+		if m_active_weapon == weapon:
+			m_active_weapon = null
+		return
 
 	for other_weapon in weapons:
-		if other_weapon != m_active_weapon:
+		if other_weapon != weapon && other_weapon.m_active:
 			other_weapon.deactivate()
+
+	m_active_weapon = weapon
+	if !weapon.m_active:
+		weapon.activate()
 
 func get_logical_cell() -> Vector2i:
 	return get_entity_logical_cell(self)

@@ -45,13 +45,13 @@ func _ready() -> void:
 
 func _process(_delta: float) -> void:
 	if card_visual.is_clicked:
-		var in_range: bool = is_in_activation_range()
-		if in_range != can_activate:
-			can_activate = in_range
+		var in_activation_zone: bool = is_in_activation_range()
+		if in_activation_zone != can_activate:
+			can_activate = in_activation_zone
 			card_visual.set_activation_preview(can_activate)
 	if is_held:
 		if can_activate:
-			MapManager.highlight_cells(MapManager.get_cells_in_range(target_cells))
+			MapManager.highlight_cells(MapManager.get_cells_in_range(target_cells), is_in_range())
 		else:
 			MapManager.clear_highlight()
 
@@ -81,7 +81,7 @@ func _on_visual_gui_input(event: InputEvent, _card: CardVisual) -> void:
 		card_visual.start_follow_mouse()
 	
 	if event is InputEventMouseButton && event.button_index == MOUSE_BUTTON_LEFT && !event.pressed:
-		if can_activate && card_visual.is_clicked:
+		if can_activate && card_visual.is_clicked && is_in_range():
 			is_held = false
 			use_card()
 		else:
@@ -129,3 +129,10 @@ func apply_card_effects(targets: Array[LEntity]) -> void:
 	for target: LEntity in targets:
 		for effect: CardEffect in card_data.effects:
 			effect.apply(target)
+
+func is_in_range() -> bool:
+	if !LPlayer.instance || !card_data:
+		return false
+	var player_pos: Vector2i = LPlayer.instance.current_cell
+	var dis: float = player_pos.distance_to(MapManager.hovered_cell)
+	return dis <= float(card_data.card_range)

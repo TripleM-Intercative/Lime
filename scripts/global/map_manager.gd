@@ -60,9 +60,9 @@ func get_cells_in_range(cell_offsets: Array[Vector2i]) -> Array[Vector2i]:
 	return target_cells
 
 
-func highlight_cells(cells: Array[Vector2i]) -> void:
+func highlight_cells(cells: Array[Vector2i], in_range: bool = true) -> void:
 	if cell_drawer:
-		cell_drawer.set_target_cells(cells)
+		cell_drawer.set_target_cells(cells, in_range)
 
 func clear_highlight() -> void:
 	var empty: Array[Vector2i] = []

@@ -68,6 +68,13 @@ func clear_highlight() -> void:
 	var empty: Array[Vector2i] = []
 	highlight_cells(empty)
 
+func set_lock_on_target(target: LEntity, in_range: bool = true) -> void:
+	if cell_drawer:
+		cell_drawer.set_lock_on_target(target, in_range)
+
+func clear_lock_on() -> void:
+	set_lock_on_target(null)
+
 func remove_cell_drawer() -> void:
 	if cell_drawer:
 		cell_drawer.queue_free()

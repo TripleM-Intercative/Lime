@@ -15,6 +15,7 @@ card_name = "Udo"
 card_image = ExtResource("1_hjc1h")
 heat_cost = 1
 heat_cost_amount = 4
+is_orbital = true
 range_type = 2
 card_range = 4
 effects = Array[ExtResource("2_0w57p")]([SubResource("Resource_vs5ln")])

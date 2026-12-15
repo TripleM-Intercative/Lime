@@ -4,6 +4,7 @@ class_name CardBase
 
 const CARD_VISUAL_SCENE: PackedScene = preload("res://scenes/ui/basecard.tscn")
 const VIEWPORT_ACTIVATION_MARGIN: float = 0.7
+const LOCK_ON_SEARCH_RADIUS: int = 2
 
 signal card_used(card: CardBase)
 signal returned_card_to_hand(card: CardBase)
@@ -14,10 +15,13 @@ var card_visual: CardVisual
 var base_z_index: int
 var is_held: bool = false
 var can_activate: bool = false
+var is_lock_on: bool = false
 var target_cells: Array[Vector2i]
 
 var gamble_active: bool = false
 var weapon: LWeaponComponent
+var target_entity: LEntity
+var target_cell: Vector2i
 
 func _init() -> void:
 	card_visual = CARD_VISUAL_SCENE.instantiate() as CardVisual
@@ -53,17 +57,22 @@ func _process(_delta: float) -> void:
 			set_player_weapon(weapon)
 	if is_held:
 		if can_activate:
-			MapManager.highlight_cells(MapManager.get_cells_in_range(target_cells), is_in_range())
+			if is_lock_on:
+				MapManager.clear_highlight()
+				target_entity = get_nearest_target_in_range()
+				MapManager.set_lock_on_target(target_entity, is_in_range())
+			else:
+				MapManager.clear_lock_on()
+				MapManager.highlight_cells(MapManager.get_cells_in_range(target_cells), is_in_range())
 		else:
+			target_entity = null
 			MapManager.clear_highlight()
-
-
+			MapManager.clear_lock_on()
 
 func init_card() -> void:
 	card_visual.init_card_visual(card_data)
 	target_cells = card_data.target_cells
 	base_z_index = self.z_index
-
 
 func _on_visual_mouse_entered(_card: CardVisual) -> void:
 	card_visual.hover_enter()
@@ -83,11 +92,12 @@ func _on_visual_gui_input(event: InputEvent, _card: CardVisual) -> void:
 		card_visual.start_follow_mouse()
 	
 	if event is InputEventMouseButton && event.button_index == MOUSE_BUTTON_LEFT && !event.pressed:
-		if can_activate && card_visual.is_clicked && is_in_range():
+		if can_activate && card_visual.is_clicked && is_in_range() && (!is_lock_on || target_entity):
 			is_held = false
 			use_card()
 			if !card_data.is_orbital:
 				fire_projectile()
+			target_entity = null
 		else:
 			return_to_hand()
 	
@@ -99,7 +109,9 @@ func return_to_hand() -> void:
 	if !is_held:
 		return
 	is_held = false
+	target_entity = null
 	MapManager.clear_highlight()
+	MapManager.clear_lock_on()
 	card_visual.return_to_origin()
 	self.z_index = base_z_index
 	set_player_weapon(null)
@@ -116,9 +128,11 @@ func is_in_activation_range() -> bool:
 	return get_viewport().get_mouse_position().y < activation_line
 
 func use_card() -> void:
+	var targets: Array[LEntity] = []
 	var cells: Array[Vector2i] = MapManager.get_cells_in_range(target_cells)
-	var targets: Array[LEntity] = MapManager.get_entities_in_cells(cells)
+	targets = MapManager.get_entities_in_cells(cells)
 	MapManager.clear_highlight()
+	MapManager.clear_lock_on()
 	if !gamble_active:
 		apply_card_effects(targets)
 	else:
@@ -136,13 +150,13 @@ func fire_projectile():
 	for effect in card_data.effects:
 		if effect.on_hit:
 			on_hit_payload.effects.append(effect)
-			print("Peter")
-	
 	#weapon.projectile.payloads.append(on_hit_payload)
 	weapon.activate()
 
 func reset_card() -> void:
 	is_held = false
+	target_entity = null
+	MapManager.clear_lock_on()
 	card_visual.reset_visual()
 
 func apply_card_effects(targets: Array[LEntity]) -> void:
@@ -155,5 +169,34 @@ func is_in_range() -> bool:
 	if !LPlayer.instance || !card_data:
 		return false
 	var player_pos: Vector2i = LPlayer.instance.current_cell
-	var dis: float = player_pos.distance_to(MapManager.hovered_cell)
+	var target_pos: Vector2i = MapManager.hovered_cell
+	if is_lock_on:
+		if !target_entity:
+			return false
+		target_pos = target_entity.current_cell
+	var dis: float = player_pos.distance_to(target_pos)
 	return dis <= float(card_data.card_range)
+
+func get_lock_on_cells(center: Vector2i) -> Array[Vector2i]:
+	var cells: Array[Vector2i] = []
+	for x: int in range(-LOCK_ON_SEARCH_RADIUS, LOCK_ON_SEARCH_RADIUS + 1):
+		for y: int in range(-LOCK_ON_SEARCH_RADIUS, LOCK_ON_SEARCH_RADIUS + 1):
+			cells.append(center + Vector2i(x, y))
+	return cells
+
+func get_nearest_target_in_range() -> LEntity:
+	if !LPlayer.instance:
+		return null
+	var nearest_entity: LEntity = null
+	var nearest_dist: float = INF
+	var hovered_cell: Vector2i = MapManager.get_hovered_cell()
+	var cells: Array[Vector2i] = get_lock_on_cells(hovered_cell)
+	for entity: LEntity in MapManager.get_entities_in_cells(cells):
+		if !is_instance_valid(entity) || entity.faction_id == LPlayer.instance.faction_id || !(entity is LUnit):
+			continue
+		var dist: float = entity.current_cell.distance_to(hovered_cell)
+		if dist < nearest_dist:
+			nearest_dist = dist
+			nearest_entity = entity
+	
+	return nearest_entity

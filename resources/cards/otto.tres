@@ -14,6 +14,7 @@ card_name = "Otto"
 card_image = ExtResource("1_ebdw4")
 heat_cost = 1
 heat_cost_amount = 3
+is_orbital = true
 target_cells = Array[Vector2i]([Vector2i(-2, -1), Vector2i(-2, 0), Vector2i(-2, 1), Vector2i(-1, -2), Vector2i(-1, -1), Vector2i(-1, 0), Vector2i(-1, 1), Vector2i(-1, 2), Vector2i(0, -2), Vector2i(0, -1), Vector2i(0, 0), Vector2i(0, 1), Vector2i(0, 2), Vector2i(1, -2), Vector2i(1, -1), Vector2i(1, 0), Vector2i(1, 1), Vector2i(1, 2), Vector2i(2, -1), Vector2i(2, 0), Vector2i(2, 1)])
 card_range = 9
 effects = Array[ExtResource("2_kup2f")]([SubResource("Resource_q3wek")])

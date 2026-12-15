@@ -10,5 +10,6 @@ card_name = "Jürgen"
 card_image = ExtResource("1_xchk4")
 heat_cost = 2
 heat_cost_amount = 3
+is_orbital = true
 range_type = 1
 card_range = 6

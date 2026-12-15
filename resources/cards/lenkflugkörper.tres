@@ -15,6 +15,7 @@ card_name = "Lenkflugkörper"
 card_image = ExtResource("1_c481j")
 heat_cost = 1
 heat_cost_amount = 3
+is_orbital = true
 range_type = 1
 card_range = 10
 effects = Array[ExtResource("2_ymp8c")]([SubResource("Resource_5tcwq")])

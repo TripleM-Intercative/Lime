@@ -122,3 +122,6 @@ func m_calculate_move_target() -> bool:
 		input_buffer = &""
 
 	return should_move
+
+func set_activ_weapon(weapon: LWeaponComponent):
+	print("New Weapon set: " + str(weapon))

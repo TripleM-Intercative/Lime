@@ -49,6 +49,8 @@ func _process(_delta: float) -> void:
 		if in_activation_zone != can_activate:
 			can_activate = in_activation_zone
 			card_visual.set_activation_preview(can_activate)
+			
+			set_player_weapon(weapon)
 	if is_held:
 		if can_activate:
 			MapManager.highlight_cells(MapManager.get_cells_in_range(target_cells), is_in_range())
@@ -84,6 +86,8 @@ func _on_visual_gui_input(event: InputEvent, _card: CardVisual) -> void:
 		if can_activate && card_visual.is_clicked && is_in_range():
 			is_held = false
 			use_card()
+			if !card_data.is_orbital:
+				fire_projectile()
 		else:
 			return_to_hand()
 	
@@ -98,7 +102,13 @@ func return_to_hand() -> void:
 	MapManager.clear_highlight()
 	card_visual.return_to_origin()
 	self.z_index = base_z_index
+	set_player_weapon(null)
 	returned_card_to_hand.emit(self)
+
+func set_player_weapon(new_weapon: LWeaponComponent):
+	if weapon && LPlayer.instance:
+		LPlayer.instance.set_activ_weapon(new_weapon)
+
 
 func is_in_activation_range() -> bool:
 	var viewport_size: Vector2 = get_viewport().get_visible_rect().size
@@ -121,6 +131,16 @@ func use_card() -> void:
 	
 	card_used.emit(self)
 
+func fire_projectile():
+	var on_hit_payload: LEffectsPayload = LEffectsPayload.new()
+	for effect in card_data.effects:
+		if effect.on_hit:
+			on_hit_payload.effects.append(effect)
+			print("Peter")
+	
+	#weapon.projectile.payloads.append(on_hit_payload)
+	weapon.activate()
+
 func reset_card() -> void:
 	is_held = false
 	card_visual.reset_visual()
@@ -128,7 +148,8 @@ func reset_card() -> void:
 func apply_card_effects(targets: Array[LEntity]) -> void:
 	for target: LEntity in targets:
 		for effect: CardEffect in card_data.effects:
-			effect.apply(target)
+			if !effect.on_hit:
+				effect.apply(target)
 
 func is_in_range() -> bool:
 	if !LPlayer.instance || !card_data:

@@ -49,10 +49,10 @@ func get_tile_data(cell: Vector2i) -> TileData:
 		return current_map.get_cell_tile_data(cell)
 	else:
 		return null
-	
+
 func get_hovered_cell() -> Vector2i:
 	return hovered_cell
-	
+
 func get_cells_in_range(cell_offsets: Array[Vector2i]) -> Array[Vector2i]:
 	var target_cells: Array[Vector2i] = []
 	for offset in cell_offsets:

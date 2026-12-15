@@ -15,7 +15,7 @@ var card_visual: CardVisual
 var base_z_index: int
 var is_held: bool = false
 var can_activate: bool = false
-var is_lock_on: bool = true
+var is_lock_on: bool = false
 var target_cells: Array[Vector2i]
 
 var gamble_active: bool = false

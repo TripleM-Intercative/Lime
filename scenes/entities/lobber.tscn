@@ -7,17 +7,16 @@
 [ext_resource type="Script" uid="uid://cue3koddtaq7n" path="res://scripts/entities/lobber/states/lobber_idle.gd" id="4_41eyd"]
 [ext_resource type="Script" uid="uid://dwvxtq8wy2hfx" path="res://scripts/entities/components/gameplay_states_component.gd" id="5_kcvr8"]
 [ext_resource type="Script" uid="uid://bqb6c42h8005x" path="res://scripts/entities/lobber/states/lobber_patrol.gd" id="6_ncwyh"]
+[ext_resource type="Script" uid="uid://cbetl4d7pt282" path="res://scripts/entities/lobber/states/lobber_lock_on.gd" id="7_lckon"]
 [ext_resource type="Script" uid="uid://cr03d7x8rynwm" path="res://scripts/entities/lobber/weapons/mortar.gd" id="8_2o4y7"]
+[ext_resource type="Script" uid="uid://dc3sbwv5k4yfe" path="res://scripts/entities/lobber/states/lobber_approach.gd" id="8_apprh"]
+[ext_resource type="Script" uid="uid://di3cvmr451oe1" path="res://scripts/entities/lobber/states/lobber_back_up.gd" id="9_bckup"]
 [ext_resource type="PackedScene" uid="uid://bnarn0rogxx7a" path="res://scenes/projectiles/LobberMortarProjectile.tscn" id="9_heiyf"]
-[ext_resource type="Script" uid="uid://c21cqb5exwenx" path="res://scripts/data/l_damage_payload.gd" id="10_b0h6j"]
+[ext_resource type="Script" uid="uid://diycfne828vs8" path="res://scripts/entities/lobber/weapons/swarm_rockets.gd" id="12_j2imp"]
+[ext_resource type="PackedScene" uid="uid://b8hc7gtodpjyg" path="res://scenes/projectiles/LobberSwarmRocketProjectile.tscn" id="13_vcs3m"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_svysr"]
 size = Vector2(28, 30)
-
-[sub_resource type="Resource" id="Resource_ajsco"]
-script = ExtResource("10_b0h6j")
-amount = 120.0
-metadata/_custom_type_script = "uid://c21cqb5exwenx"
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2o4y7"]
 content_margin_left = 2.0
@@ -31,8 +30,13 @@ corner_radius_bottom_right = 6
 corner_radius_bottom_left = 6
 corner_detail = 6
 
-[node name="Lobber" type="Node2D" unique_id=1276221416]
+[node name="Lobber" type="Node2D" unique_id=1276221416 node_paths=PackedStringArray("m_primary_weapon")]
 script = ExtResource("2_41eyd")
+m_primary_weapon = NodePath("SwarmRockets")
+movement_duration = 3.0
+reaction_field_radius = 5.0
+area_of_view_radius = 60.0
+faction_id = 1
 metadata/_custom_type_script = "uid://cmvr64a6d15hs"
 
 [node name="Sprite" type="Sprite2D" parent="." unique_id=1791472282]
@@ -60,15 +64,36 @@ metadata/_custom_type_script = "uid://cue3koddtaq7n"
 script = ExtResource("6_ncwyh")
 metadata/_custom_type_script = "uid://bqb6c42h8005x"
 
+[node name="LobberLockOn" type="Node" parent="StateMachine" unique_id=812945101]
+script = ExtResource("7_lckon")
+metadata/_custom_type_script = "uid://cbetl4d7pt282"
+
+[node name="LobberApproach" type="Node" parent="StateMachine" unique_id=812945102]
+script = ExtResource("8_apprh")
+metadata/_custom_type_script = "uid://dc3sbwv5k4yfe"
+
+[node name="LobberBackUp" type="Node" parent="StateMachine" unique_id=812945103]
+script = ExtResource("9_bckup")
+metadata/_custom_type_script = "uid://di3cvmr451oe1"
+
 [node name="Mortar" type="Node2D" parent="." unique_id=1219380501]
 script = ExtResource("8_2o4y7")
 arc_height = 500.0
 key = &"lobber_mortar"
+w_range = 40.0
 projectile = ExtResource("9_heiyf")
 type = 1
 rate_of_fire = 5.0
 capacity = 2.0
-payload = SubResource("Resource_ajsco")
+
+[node name="SwarmRockets" type="Node2D" parent="." unique_id=1895319207]
+script = ExtResource("12_j2imp")
+key = &"lobber_swar_rockets"
+w_range = 40.0
+projectile = ExtResource("13_vcs3m")
+type = 3
+rate_of_fire = 5.0
+metadata/_custom_type_script = "uid://diycfne828vs8"
 
 [node name="HealthComponent" type="Node" parent="." unique_id=1646745620]
 script = ExtResource("4_7uc36")

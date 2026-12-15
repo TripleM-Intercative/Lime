@@ -7,7 +7,7 @@ extends Node
 # func _process(delta: float) -> void:
 # 	pass
 
-signal transitioned(_old: State, _new: State)
+signal transitioned(_old: State, _new: StringName)
 
 func _enter() -> void:
 	pass

@@ -4,7 +4,8 @@ extends Node2D
 enum WeaponType {
 	SALVE = 0,
 	SINGLE_SHOT,
-	BEAM
+	BEAM,
+	BURST
 }
 
 @export var key: StringName
@@ -55,6 +56,15 @@ func _physics_process(delta: float) -> void:
 		return
 
 	m_time_until_next_round -= delta
+
+	if type == WeaponType.BURST:
+		if m_time_until_next_round <= 0:
+			_fire()
+			while m_cycle_round(delta):
+				_fire()
+			deactivate()
+		return
+
 	# Fire
 	if type != WeaponType.BEAM && m_time_until_next_round <= 0:
 		_fire()

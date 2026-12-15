@@ -328,6 +328,39 @@ func is_entity_in_range(id: int, character: LEntity, radius: int) -> bool:
 
 	return (diff.x + diff.y) <= radius
 
+func is_entity_near_obstacle(id: int, radius: float) -> bool:
+	if !m_entities.has(id) || radius < 0.0 || is_nan(radius):
+		return false
+
+	var entity: Structs.Entity = m_entities[id]
+	var rect_min: Vector2i = entity.pos
+	var rect_max: Vector2i = entity.pos + Vector2i(entity.size - 1, entity.size - 1)
+
+	var max_extent: int = maxi(m_map_rect.size.x, m_map_rect.size.y)
+	if radius >= float(max_extent):
+		return true
+
+	var radius_int: int = floori(radius)
+	var scan_min: Vector2i = rect_min - Vector2i(radius_int, radius_int)
+	var scan_max: Vector2i = rect_max + Vector2i(radius_int, radius_int)
+
+	if scan_min.x < m_map_rect.position.x || scan_max.x >= m_map_rect.end.x || scan_min.y < m_map_rect.position.y || scan_max.y >= m_map_rect.end.y:
+		return true
+
+	var radius_sq: float = radius * radius
+
+	for x: int in range(scan_min.x, scan_max.x + 1):
+		var dx: int = x - clampi(x, rect_min.x, rect_max.x)
+		var dx_sq: int = dx * dx
+
+		for y: int in range(scan_min.y, scan_max.y + 1):
+			var dy: int = y - clampi(y, rect_min.y, rect_max.y)
+
+			if float(dx_sq + dy * dy) <= radius_sq && !m_is_cell_walkable(Vector2i(x, y)):
+				return true
+
+	return false
+
 #Get
 func get_entities_of_type(type: LEntity) -> Array[Structs.Entity]:
 	var entities: Array[Structs.Entity]

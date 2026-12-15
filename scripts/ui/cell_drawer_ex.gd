@@ -4,6 +4,8 @@ extends Node2D
 var target_layer: TileMapLayer:
 	set(value):
 		target_layer = value
+		for group: HighlightGroup in _groups.values():
+			_rebuild_geometry(group)
 		queue_redraw()
 
 ## Internal data structure for each highlight group
@@ -25,6 +27,7 @@ func _ready() -> void:
 	# Automatically link to parent if placed as a child of a TileMapLayer
 	if not target_layer and get_parent() is TileMapLayer:
 		target_layer = get_parent()
+	DebugMenu.add_toggle("Draw Cell Highlights", visible, func(on: bool): visible = on, self)
 
 
 ## Adds or updates a named highlight group.

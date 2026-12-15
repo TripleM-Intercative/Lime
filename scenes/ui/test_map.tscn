@@ -221,15 +221,13 @@ script = ExtResource("8_vr11v")
 map = NodePath("../TileMapLayer")
 
 [node name="CellDrawerEx" type="Node2D" parent="." unique_id=1069753441]
-visible = false
 script = ExtResource("10_bem4x")
 metadata/_custom_type_script = "uid://d7gwfn08x7gr"
 
 [node name="Lobber" parent="." unique_id=1306159416 node_paths=PackedStringArray("m_cell_drawer") instance=ExtResource("9_1vtn6")]
 position = Vector2(512, 80)
 m_cell_drawer = NodePath("../CellDrawerEx")
-reaction_field_radius = 10.0
-area_of_view_radius = 20.0
+movement_duration = 3.0
 
 [node name="LootScene" parent="." unique_id=1854654406 instance=ExtResource("10_a77p0")]
 

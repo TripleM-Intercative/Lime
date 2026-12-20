@@ -2,6 +2,7 @@ class_name LProjectile
 extends LProp
 
 signal impact
+signal kill_hit(projectile: LProjectile, target)
 
 @export var payloads: Array[LPayload]
 @export var collide_on_overlap: bool = true
@@ -40,9 +41,11 @@ func _on_collide(_other: Area2D) -> void:
 		queue_free()
 
 func _on_impact() -> void:
-	# TODO: fix this shit
-	for entity in m_gunner.path_manager.get_entities_in_radius_at_cell(MapManager.world_to_cell(m_target_pos), area_of_impact):
-		entity.type.submit_payload(payloads)
+	var impact_cells: Array[Vector2i] = MapManager.get_bordering_cells(MapManager.world_to_cell(m_target_pos), area_of_impact)
+	for entity: LEntity in MapManager.get_entities_in_cells(impact_cells):
+		entity.submit_payload(payloads)
+		if entity.is_queued_for_deletion():
+			kill_hit.emit(self, m_target_pos)
 	impact.emit()
 	queue_free()
 

@@ -37,13 +37,13 @@ func get_secondary_weapon() -> LWeaponComponent:
 func get_active_weapon() -> LWeaponComponent:
 	if is_instance_valid(m_active_weapon):
 		return m_active_weapon
-	return get_primary_weapon()
+	return null
 
 func get_weapon_range() -> float:
 	var weapon: LWeaponComponent = get_active_weapon()
 	if weapon:
 		return weapon.w_range
-	return 0.0
+	return get_primary_weapon().w_range
 
 func get_effective_weapon_range() -> float:
 	var l_range: float = get_weapon_range()
@@ -77,6 +77,10 @@ func set_weapon_active(weapon: LWeaponComponent, active: bool, target_distance: 
 
 	m_active_weapon = weapon
 	if !weapon.m_active:
+		weapon.out_of_ammo.connect(
+			func():
+				m_active_weapon = null
+		)
 		weapon.activate()
 
 func get_logical_cell() -> Vector2i:

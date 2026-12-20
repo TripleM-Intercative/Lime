@@ -110,7 +110,7 @@ func _fire() -> void:
 			randf_range(-half_scatter.y, half_scatter.y)
 		)
 
-	var instance: Node = projectile_template.instantiate()
+	var instance: Node = m_inst_projectile()
 	var rocket := instance as LHomingProjectile
 	assert(rocket, "SwarmRockets projectile must be an LHomingProjectile")
 	if !rocket:

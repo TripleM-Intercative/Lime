@@ -45,7 +45,7 @@ func cell_to_world(cell: Vector2i) -> Vector2:
 	return current_map.to_global(current_map.map_to_local(cell))
 
 func world_to_cell(world: Vector2) -> Vector2i:
-	return current_map.map_to_local(current_map.to_local(world))
+	return current_map.local_to_map(current_map.to_local(world))
 
 func get_tile_data(cell: Vector2i) -> TileData:
 	if has_map():

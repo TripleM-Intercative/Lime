@@ -3,6 +3,9 @@ extends Node2D
 
 signal out_of_ammo
 
+# target can either be an LEntity or a grid cell
+signal kill_hit(projectile: LProjectile, target)
+
 enum WeaponType {
 	SALVE = 0,
 	SINGLE_SHOT,
@@ -33,6 +36,9 @@ var m_time_until_next_round: float
 
 var m_parent: LEntity
 
+var m_target_cell: Vector2i = Vector2.ZERO
+var m_target_entity: LEntity = null
+
 func _enter_tree() -> void:
 	var parent: Node = get_parent()
 	if parent is LEntity:
@@ -49,6 +55,18 @@ func activate():
 	m_time_until_next_round = rate_of_fire
 
 	m_active = true
+
+func set_target_cell(target_cell: Vector2i):
+	m_target_cell = target_cell
+	pass
+
+func set_target_entity(target: LEntity):
+	m_target_entity = target
+	pass
+
+func clear_target():
+	m_target_entity = null
+	m_target_cell = Vector2i.ZERO
 
 func deactivate():
 	m_active = false
@@ -88,6 +106,14 @@ func m_cycle_round(delta: float) -> bool:
 		return true
 
 	return false
+
+func m_inst_projectile() -> LProjectile:
+	var proj: LProjectile = projectile_template.instantiate()
+	proj.kill_hit.connect(
+		func (projectile: LProjectile, target):
+			kill_hit.emit(projectile, target)
+	)
+	return proj
 
 func _validate_property(property: Dictionary):
 	if property.name == "rate_of_fire" || property.name == "capacity":

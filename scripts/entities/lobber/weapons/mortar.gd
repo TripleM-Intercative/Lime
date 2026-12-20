@@ -12,11 +12,12 @@ var cell_drawer: CellDrawerEx
 var m_owned_drawer: CellDrawerEx
 
 func _fire() -> void:
-	var proj = projectile_template.instantiate() as LParabolicArcProjectile
+	var proj = m_inst_projectile() as LParabolicArcProjectile
 
 	var player: LPlayer = LPlayer.instance
 	assert(player, "No player instance found")
 
+	# TODO: add support for other friendly units
 	var target_cell: Vector2i = player.current_cell
 
 	proj.setup_arc(target_cell, global_position, arc_height, flight_time)
@@ -24,7 +25,7 @@ func _fire() -> void:
 
 	# Telegraph
 
-	var highlight_id: StringName = StringName("swarm_rockets_%d" % get_instance_id())
+	var highlight_id: StringName = StringName("mortar_%d" % proj.get_instance_id())
 	var highlighted_cells: Array[Vector2i] = []
 	highlighted_cells = MapManager.get_bordering_cells(target_cell, proj.area_of_impact)
 

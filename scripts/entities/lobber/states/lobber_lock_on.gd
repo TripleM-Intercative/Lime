@@ -28,8 +28,11 @@ func _update(_delta: float) -> void:
 	if !player:
 		return
 
+	if parent.get_active_weapon():
+		return
+
 	if player.path_manager.is_entity_near_obstacle(player.path_manager_id, 2):
-		parent.set_weapon_active(parent.get_secondary_weapon(), !parent.is_stunned)
+		parent.set_weapon_active(parent.get_secondary_weapon(), !parent.is_stunned, target_dist)
 	else:
 		parent.set_weapon_active(parent.get_primary_weapon(), !parent.is_stunned, target_dist)
 

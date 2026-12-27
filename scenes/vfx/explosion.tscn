@@ -1,0 +1,581 @@
+[gd_scene format=3 uid="uid://drg8atrjvjsmd"]
+
+[ext_resource type="Shader" uid="uid://m64atko7aqgk" path="res://shader/vfx/explosion_smoke_particles.gdshader" id="2_b5hw4"]
+[ext_resource type="Shader" uid="uid://dvasw8jod61eb" path="res://shader/vfx/explosion_rock_particles.gdshader" id="3_b5hw4"]
+[ext_resource type="Shader" uid="uid://bdq3r4w2rpx66" path="res://shader/vfx/radial_cutout_add.gdshader" id="5_8r6e1"]
+[ext_resource type="Shader" uid="uid://baswd66bgbby8" path="res://shader/vfx/explosion_back.gdshader" id="5_70bji"]
+[ext_resource type="Shader" uid="uid://nrufx71p2sli" path="res://shader/vfx/explosion_front.gdshader" id="6_8r6e1"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_70bji"]
+noise_type = 2
+frequency = 0.03
+cellular_return_type = 4
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_8r6e1"]
+noise = SubResource("FastNoiseLite_70bji")
+seamless = true
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_p0dwb"]
+frequency = 0.015
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_h3a20"]
+noise = SubResource("FastNoiseLite_p0dwb")
+seamless = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_fshgi"]
+shader = ExtResource("5_70bji")
+shader_parameter/smoothing_scale = 1.5
+shader_parameter/glow_alpha = 0.0
+shader_parameter/wave_value = 0.0
+shader_parameter/wave_alpha = 0.0
+shader_parameter/crater_alpha = 0.0
+shader_parameter/crater_glow_alpha = 0.0
+shader_parameter/glow_color = Color(1, 0.25, 0.03, 1)
+shader_parameter/glow_strength = 1.2
+shader_parameter/wave_color = Color(1, 0.75, 0.45, 1)
+shader_parameter/wave_strength = 2.0
+shader_parameter/crater_color = Color(0.02, 0.015, 0.012, 1)
+shader_parameter/crater_glow_color = Color(1, 0.35, 0.05, 1)
+shader_parameter/crater_glow_strength = 1.3
+shader_parameter/crack_glow_strength = 0.7
+shader_parameter/glow_falloff = 4.0
+shader_parameter/wave_width = 0.05
+shader_parameter/wave_expand = 3.0
+shader_parameter/crater_size = 0.35
+shader_parameter/crater_base_alpha = 0.8
+shader_parameter/crater_glow_falloff = 90.0
+shader_parameter/crack_width = 0.2
+shader_parameter/soft_noise_texture = SubResource("NoiseTexture2D_h3a20")
+shader_parameter/cell_noise_texture = SubResource("NoiseTexture2D_8r6e1")
+shader_parameter/wave_noise_strength = 0.2
+shader_parameter/wave_noise_frequency = 3
+shader_parameter/wave_noise_seed = 0.4
+shader_parameter/crater_noise_strength = Vector2(0.7, 0.5)
+shader_parameter/crater_noise_frequency = Vector2i(3, 9)
+shader_parameter/crater_noise_offset = Vector2(0.5, -0.25)
+shader_parameter/crater_noise_seed = Vector2(0.3, 0.7)
+
+[sub_resource type="Gradient" id="Gradient_h3a20"]
+colors = PackedColorArray(0.101960786, 0.078431375, 0.078431375, 1, 0.3019608, 0.25882354, 0.2509804, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_70bji"]
+gradient = SubResource("Gradient_h3a20")
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_h3a20"]
+frequency = 0.0209
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_gwyxj"]
+width = 128
+height = 128
+noise = SubResource("FastNoiseLite_h3a20")
+seamless = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_nej2e"]
+shader = ExtResource("2_b5hw4")
+shader_parameter/color_ramp = SubResource("GradientTexture1D_70bji")
+shader_parameter/base_alpha = 0.75
+shader_parameter/alpha_fade = Vector2(0.8, 1)
+shader_parameter/distance_falloff = 1.5
+shader_parameter/scale_fade = Vector2(0.15, 0.75)
+shader_parameter/noise_texture = SubResource("NoiseTexture2D_gwyxj")
+shader_parameter/noise_density = 0.8
+shader_parameter/noise_offset_strength = Vector2(3.7, 1.3)
+shader_parameter/noise_strength = 0.9
+
+[sub_resource type="Gradient" id="Gradient_70bji"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_70bji"]
+gradient = SubResource("Gradient_70bji")
+
+[sub_resource type="Curve" id="Curve_h3a20"]
+_data = [Vector2(0, 0.50561804), 0.0, 0.0, 0, 0, Vector2(0.50214595, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_p0dwb"]
+curve = SubResource("Curve_h3a20")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_1vivr"]
+particle_flag_disable_z = true
+spread = 180.0
+initial_velocity_min = 10.0
+initial_velocity_max = 40.0
+angular_velocity_min = -40.000015
+angular_velocity_max = 39.999985
+gravity = Vector3(0, 0, 0)
+damping_min = 20.0
+damping_max = 40.0
+scale_min = 0.39999998
+scale_max = 0.79999995
+scale_curve = SubResource("CurveTexture_p0dwb")
+anim_offset_max = 1.0
+
+[sub_resource type="Gradient" id="Gradient_2au8o"]
+offsets = PackedFloat32Array(0, 0.08743169, 0.30051813, 0.6632124, 1)
+colors = PackedColorArray(0.17216554, 0.13833237, 0.13832897, 1, 0.6509804, 0.078431375, 0.019607844, 1, 1, 0.38039216, 0.019607844, 1, 1, 0.78039217, 0.12156863, 1, 1, 0.9490196, 0.7490196, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_p0dwb"]
+gradient = SubResource("Gradient_2au8o")
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_8r6e1"]
+noise_type = 2
+frequency = 0.005
+offset = Vector3(64.52, 129.03, 0)
+cellular_return_type = 4
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_fshgi"]
+width = 128
+height = 128
+noise = SubResource("FastNoiseLite_8r6e1")
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_jpvrc"]
+noise_type = 2
+frequency = 0.0139
+offset = Vector3(350, -84.21, 0)
+fractal_type = 2
+fractal_octaves = 1
+cellular_return_type = 0
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_k0elm"]
+width = 128
+height = 128
+noise = SubResource("FastNoiseLite_jpvrc")
+invert = true
+
+[sub_resource type="Curve" id="Curve_8r6e1"]
+_data = [Vector2(0, 0), 0.0, 1.321875, 0, 0, Vector2(1, 0.5393259), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_70bji"]
+curve = SubResource("Curve_8r6e1")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_rw4ux"]
+shader = ExtResource("3_b5hw4")
+shader_parameter/color_ramp_texture = SubResource("GradientTexture1D_p0dwb")
+shader_parameter/alpha_fade = Vector2(0.4, 1)
+shader_parameter/heat_strength = 1.2
+shader_parameter/glow_intensity = 2.5
+shader_parameter/glow_blend = Vector2(0.25, 0.8)
+shader_parameter/glow_additive = 0.8
+shader_parameter/rock_heat_fade = Vector2(0.4, 0.9)
+shader_parameter/scale_curve_texture = SubResource("CurveTexture_70bji")
+shader_parameter/trail_heat_fade = Vector2(0, 0.8)
+shader_parameter/flicker_strength = 0.15
+shader_parameter/flicker_speed = 25.0
+shader_parameter/rock_shape_noise_texture = SubResource("NoiseTexture2D_k0elm")
+shader_parameter/rock_noise_texture = SubResource("NoiseTexture2D_fshgi")
+shader_parameter/rock_noise_strength = 1.2
+
+[sub_resource type="Gradient" id="Gradient_8r6e1"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_s5u3a"]
+gradient = SubResource("Gradient_8r6e1")
+width = 16
+
+[sub_resource type="Curve" id="Curve_70bji"]
+_data = [Vector2(0, 0.39090902), 0.0, 2.7512727, 0, 0, Vector2(0.14776632, 0.6999999), 1.3227268, 1.3227268, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_jpvrc"]
+curve = SubResource("Curve_70bji")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_p0dwb"]
+lifetime_randomness = 0.2
+particle_flag_align_y = true
+particle_flag_disable_z = true
+emission_shape = 1
+emission_sphere_radius = 25.0
+spread = 180.0
+initial_velocity_min = 500.0
+initial_velocity_max = 600.0
+gravity = Vector3(0, 0, 0)
+tangential_accel_min = -60.0
+tangential_accel_max = 59.999996
+damping_min = 280.0
+damping_max = 340.00003
+scale_min = 0.59999996
+scale_max = 1.1
+scale_curve = SubResource("CurveTexture_jpvrc")
+anim_offset_max = 1.0
+sub_emitter_mode = 1
+sub_emitter_frequency = 14.0
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_p0dwb"]
+noise = SubResource("FastNoiseLite_70bji")
+seamless = true
+
+[sub_resource type="Gradient" id="Gradient_p0dwb"]
+offsets = PackedFloat32Array(0, 0.30051813, 0.6632124, 1)
+colors = PackedColorArray(0.6509804, 0.078431375, 0.019607844, 1, 1, 0.38039216, 0.019607844, 1, 1, 0.78039217, 0.12156863, 1, 1, 0.9490196, 0.7490196, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_gwyxj"]
+gradient = SubResource("Gradient_p0dwb")
+
+[sub_resource type="Gradient" id="Gradient_fshgi"]
+colors = PackedColorArray(0.101960786, 0.078431375, 0.078431375, 1, 0.3019608, 0.25882354, 0.2509804, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_jpvrc"]
+gradient = SubResource("Gradient_fshgi")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_8r6e1"]
+shader = ExtResource("6_8r6e1")
+shader_parameter/smoothing_scale = 1.5
+shader_parameter/spark_alpha = 0.0
+shader_parameter/core_value = 0.0
+shader_parameter/core_alpha = 0.0
+shader_parameter/spark_color = Color(1, 0.85, 0.55, 1)
+shader_parameter/spark_glow_strength = 1.0
+shader_parameter/heat_threshold = 0.1
+shader_parameter/lower_color_ramp = SubResource("GradientTexture1D_jpvrc")
+shader_parameter/higher_color_ramp = SubResource("GradientTexture1D_gwyxj")
+shader_parameter/additive_strength = 0.3
+shader_parameter/spark_inner_falloff = 45.0
+shader_parameter/spark_outer_falloff = 5.0
+shader_parameter/spark_glow_falloff = 80.0
+shader_parameter/spark_rotation_ammont = 0.2
+shader_parameter/core_size = 0.8
+shader_parameter/core_rotation_ammont = 1.0
+shader_parameter/global_heat_strength = 0.6
+shader_parameter/radial_heat_strength = 0.5
+shader_parameter/global_heat_fade = Vector2(0.12, 0.85)
+shader_parameter/radial_heat_fade = Vector2(0.25, 0.65)
+shader_parameter/core_brightness_strenght = 2.0
+shader_parameter/core_base_alpha = 0.9
+shader_parameter/soft_noise_texture = SubResource("NoiseTexture2D_h3a20")
+shader_parameter/cell_noise_texture = SubResource("NoiseTexture2D_p0dwb")
+shader_parameter/radius_noise_strength = 0.45
+shader_parameter/radius_noise_frquency = Vector2i(2, 5)
+shader_parameter/radius_noise_seed = Vector2(0.15, 0.62)
+shader_parameter/soft_noise_strength = 0.35
+shader_parameter/cell_noise_strength = 0.55
+shader_parameter/cell_noise_density = 1.5
+shader_parameter/cell_noise_distortion_strength = 0.3
+shader_parameter/noise_speed = Vector3(0.7, 0.3, 0.5)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_h3a20"]
+shader = ExtResource("5_8r6e1")
+shader_parameter/smoothing = 0.1
+
+[sub_resource type="Gradient" id="Gradient_gwyxj"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_1vivr"]
+gradient = SubResource("Gradient_gwyxj")
+width = 4
+height = 32
+fill_to = Vector2(0, 1)
+
+[sub_resource type="Gradient" id="Gradient_jpvrc"]
+offsets = PackedFloat32Array(0, 0.42105263, 1)
+colors = PackedColorArray(1, 0.78039217, 0.12156863, 1, 1, 0.37933332, 0.01999998, 1, 0.65, 0.08254998, 0.01949998, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_k0elm"]
+gradient = SubResource("Gradient_jpvrc")
+
+[sub_resource type="Curve" id="Curve_qqk2b"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_qbdty"]
+curve = SubResource("Curve_qqk2b")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_v5gy4"]
+lifetime_randomness = 0.6
+particle_flag_align_y = true
+particle_flag_disable_z = true
+emission_shape = 1
+emission_sphere_radius = 20.0
+spread = 180.0
+initial_velocity_min = 150.0
+initial_velocity_max = 450.0
+gravity = Vector3(0, 0, 0)
+damping_min = 150.0
+damping_max = 250.00002
+scale_min = 0.79999995
+scale_max = 1.1999999
+scale_curve = SubResource("CurveTexture_qbdty")
+color_initial_ramp = SubResource("GradientTexture1D_k0elm")
+
+[sub_resource type="Animation" id="Animation_2au8o"]
+length = 0.001
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Back:material:shader_parameter/glow_alpha")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Back:material:shader_parameter/wave_value")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/2/type = "bezier"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Back:material:shader_parameter/wave_alpha")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/3/type = "bezier"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Back:material:shader_parameter/crater_alpha")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/4/type = "bezier"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Back:material:shader_parameter/crater_glow_alpha")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/5/type = "bezier"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Front:material:shader_parameter/spark_alpha")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/6/type = "bezier"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Front:material:shader_parameter/core_value")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/7/type = "bezier"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Front:material:shader_parameter/core_alpha")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("RockParticles:emitting")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("SparksParticles:emitting")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_b5hw4"]
+resource_name = "explosion"
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Back:material:shader_parameter/glow_alpha")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(2, 0, 0),
+"points": PackedFloat32Array(0, 0, 0, 0.13105, 0, 0.5, -0.2, 0.0023640394, 0.20000002, 0.0023640394, 0, -0.100000024, 0.0015760544, 0, 0),
+"times": PackedFloat32Array(0, 0.33333334, 0.6)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Back:material:shader_parameter/wave_value")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0, 0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.1, 0.37584174, 1, -0.083333336, 0, 0, 0),
+"times": PackedFloat32Array(0.06666667, 0.43333334)
+}
+tracks/2/type = "bezier"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Back:material:shader_parameter/wave_alpha")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"handle_modes": PackedInt32Array(0, 0),
+"points": PackedFloat32Array(1, -0.08029999, 0.13425922, 0, 0, 0, -0.10000001, 0.16666667, 0, 0),
+"times": PackedFloat32Array(0.2, 0.36666667)
+}
+tracks/3/type = "bezier"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Back:material:shader_parameter/crater_alpha")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"handle_modes": PackedInt32Array(0, 0, 0, 2),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0, 1, 0, -1.004635, 0, 0, 1.006426, -0.005722746, 0.0006001095, 0.08171034, -0.008568466, 0, -0.06666666, -0.0024928807, 0, 0),
+"times": PackedFloat32Array(0, 0.3, 0.76666665, 1)
+}
+tracks/4/type = "bezier"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Back:material:shader_parameter/crater_glow_alpha")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"handle_modes": PackedInt32Array(0, 0, 0, 0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0, 1, 0, -0.9960667, 0, 0, 0.9978575, -0.1, 0, 0.055, 0, 0, -0.07392371, 0.0039328104, 0, 0),
+"times": PackedFloat32Array(0, 0.3, 0.6, 0.8)
+}
+tracks/5/type = "bezier"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Front:material:shader_parameter/spark_alpha")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"handle_modes": PackedInt32Array(2, 0, 0),
+"points": PackedFloat32Array(0, 0, 0, 0.016666668, 0.16666667, 1, -0.03333333, -0.001576066, 0.1, -0.0012626052, 0, -0.13333334, -0.0029461368, 0.25, 0),
+"times": PackedFloat32Array(0, 0.1, 0.26666668)
+}
+tracks/6/type = "bezier"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Front:material:shader_parameter/core_value")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"handle_modes": PackedInt32Array(0, 0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.13333334, 0.32753357, 1, -0.13333336, -0.0070207715, 0.25, 0),
+"times": PackedFloat32Array(0, 0.6)
+}
+tracks/7/type = "bezier"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Front:material:shader_parameter/core_alpha")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"handle_modes": PackedInt32Array(0, 0),
+"points": PackedFloat32Array(1, -0.25, 0, 0.13333333, -0.10470086, -0.0021367595, -0.20000002, 0.18315017, 0.25, 0),
+"times": PackedFloat32Array(0.26666668, 0.53333336)
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("RockParticles:emitting")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0, 0.033333335),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("SparksParticles:emitting")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0, 0.06666666),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_70bji"]
+_data = {
+&"RESET": SubResource("Animation_2au8o"),
+&"explosion": SubResource("Animation_b5hw4")
+}
+
+[node name="Node" type="Node2D" unique_id=1625447638]
+
+[node name="Back" type="ColorRect" parent="." unique_id=1005974121]
+material = SubResource("ShaderMaterial_fshgi")
+offset_left = -300.0
+offset_top = -300.0
+offset_right = 300.0
+offset_bottom = 300.0
+
+[node name="SmokeParticles" type="GPUParticles2D" parent="." unique_id=790756031]
+material = SubResource("ShaderMaterial_nej2e")
+emitting = false
+amount = 300
+texture = SubResource("GradientTexture2D_70bji")
+lifetime = 0.5
+process_material = SubResource("ParticleProcessMaterial_1vivr")
+
+[node name="RockParticles" type="GPUParticles2D" parent="." unique_id=598528193]
+material = SubResource("ShaderMaterial_rw4ux")
+emitting = false
+sub_emitter = NodePath("../SmokeParticles")
+texture = SubResource("GradientTexture2D_s5u3a")
+lifetime = 1.4
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_p0dwb")
+
+[node name="Front" type="ColorRect" parent="." unique_id=391560126]
+material = SubResource("ShaderMaterial_8r6e1")
+offset_left = -300.0
+offset_top = -300.0
+offset_right = 300.0
+offset_bottom = 300.0
+
+[node name="SparksParticles" type="GPUParticles2D" parent="." unique_id=2025147769]
+material = SubResource("ShaderMaterial_h3a20")
+emitting = false
+amount = 80
+texture = SubResource("GradientTexture2D_1vivr")
+one_shot = true
+explosiveness = 0.9
+process_material = SubResource("ParticleProcessMaterial_v5gy4")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=2015098113]
+libraries/ = SubResource("AnimationLibrary_70bji")
+speed_scale = 0.5

@@ -4,7 +4,8 @@ render_mode blend_add, unshaded;
 group_uniforms animation;
 uniform float appear : hint_range(0.0, 1.0) = 1.0;
 uniform float vanish : hint_range(0.0, 1.0) = 0.0;
-uniform float anim_smoothing : hint_range(0.001, 0.25) = 0.04;
+uniform float appear_smoothing : hint_range(0.001, 0.25) = 0.01;
+uniform float vanish_smoothing : hint_range(0.001, 0.25) = 0.04;
 
 group_uniforms texture_and_shape;
 uniform sampler2D inner_noise_texture : repeat_enable, filter_linear;
@@ -80,8 +81,8 @@ void fragment() {
 	);
 	
 	vec2 anim_mask = vec2(
-		1.0 - smoothstep(appear - anim_smoothing, appear + anim_smoothing, UV.x),
-		smoothstep(vanish - anim_smoothing, vanish + anim_smoothing, UV.x * (1.0 - anim_smoothing))
+		1.0 - smoothstep(appear - appear_smoothing, appear + appear_smoothing, UV.x),
+		smoothstep(vanish - vanish_smoothing, vanish + vanish_smoothing, UV.x * (1.0 - vanish_smoothing))
 	);
 	
 	// Color

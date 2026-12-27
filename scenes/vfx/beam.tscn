@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://wo4gnau2o2mp"]
 
-[ext_resource type="Script" uid="uid://bq1ag2717jev7" path="res://scripts/beam.gd" id="1_ay2m2"]
-[ext_resource type="Shader" uid="uid://dqncn4000nid4" path="res://shader/beam.gdshader" id="2_hy2g8"]
+[ext_resource type="Script" uid="uid://dqnx65xsg6m66" path="res://scripts/vfx/line_vfx.gd" id="1_560w2"]
+[ext_resource type="Shader" uid="uid://dqncn4000nid4" path="res://shader/vfx/beam_line.gdshader" id="2_hy2g8"]
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_kyoa3"]
 noise_type = 3
@@ -30,7 +30,8 @@ curve = SubResource("Curve_jvpjs")
 shader = ExtResource("2_hy2g8")
 shader_parameter/appear = 1.0
 shader_parameter/vanish = 0.0
-shader_parameter/anim_smoothing = 0.04
+shader_parameter/appear_smoothing = 0.01
+shader_parameter/vanish_smoothing = 0.04
 shader_parameter/inner_noise_texture = SubResource("NoiseTexture2D_nej2e")
 shader_parameter/outer_noise_texture = SubResource("NoiseTexture2D_nej2e")
 shader_parameter/rim_noise_texture = SubResource("NoiseTexture2D_isi2c")
@@ -39,7 +40,7 @@ shader_parameter/noise_speed = Vector2(1, 0.22)
 shader_parameter/inner_noise_offset = Vector2(0.15, 0.65)
 shader_parameter/outer_noise_offset = Vector2(0.33, 0.87)
 shader_parameter/rim_noise_offset = Vector2(0.15, 0.65)
-shader_parameter/noise_smoothing = 0.0350000016625
+shader_parameter/noise_smoothing = 0.030000001425
 shader_parameter/inner_base_size = 0.0
 shader_parameter/outer_base_size = 0.154000007315
 shader_parameter/rim_base_size = 0.0190000009025
@@ -79,7 +80,7 @@ curve = SubResource("Curve_hy2g8")
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_v5gy4"]
 particle_flag_disable_z = true
-direction = Vector3(-0.81121993, 0.58474123, 0)
+direction = Vector3(-0.99944705, -0.0332512, 0)
 spread = 90.0
 initial_velocity_min = 50.0
 initial_velocity_max = 70.0
@@ -93,20 +94,22 @@ color_ramp = SubResource("GradientTexture1D_nd3fc")
 
 [node name="Node" type="Node" unique_id=439962340]
 
-[node name="RayCast2D" type="RayCast2D" parent="." unique_id=1779101656]
-target_position = Vector2(63.77678, 189.55876)
+[node name="RayCast2D" type="RayCast2D" parent="." unique_id=1779101656 node_paths=PackedStringArray("line", "particles")]
+target_position = Vector2(-199.99089, -1.9088361)
 collide_with_areas = true
-script = ExtResource("1_ay2m2")
+script = ExtResource("1_560w2")
+line = NodePath("BeamLine")
+particles = [NodePath("BeamParticles")]
 
-[node name="Line2D" type="Line2D" parent="RayCast2D" unique_id=661874005]
+[node name="BeamLine" type="Line2D" parent="RayCast2D" unique_id=661874005]
 material = SubResource("ShaderMaterial_ay2m2")
-points = PackedVector2Array(0, 0, 63.77678, 189.55876)
+points = PackedVector2Array(0, 0, -199.99089, -1.9088361)
 width = 70.0
 texture_mode = 2
 
-[node name="GPUParticles2D" type="GPUParticles2D" parent="RayCast2D" unique_id=911386526]
+[node name="BeamParticles" type="GPUParticles2D" parent="RayCast2D" unique_id=911386526]
 material = SubResource("CanvasItemMaterial_8vrlf")
-position = Vector2(91.88781, 5.8474054)
+position = Vector2(97.28784, -9.625162)
 emitting = false
 amount = 20
 texture = SubResource("GradientTexture2D_hy2g8")

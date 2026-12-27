@@ -1,0 +1,116 @@
+[gd_scene format=3 uid="uid://ph1mfyppf8qi"]
+
+[ext_resource type="Shader" uid="uid://cnkln508gegj8" path="res://shader/vfx/flame_shape.gdshader" id="1_douyu"]
+[ext_resource type="Script" uid="uid://w3mqm64t380w" path="res://scripts/vfx/subviewport_to_texturerect.gd" id="1_wphme"]
+[ext_resource type="Shader" uid="uid://bdp1ffyw2dm7w" path="res://shader/vfx/flame_color.gdshader" id="2_fyki0"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_fyki0"]
+noise_type = 5
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_douyu"]
+noise = SubResource("FastNoiseLite_fyki0")
+seamless = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_fyki0"]
+shader = ExtResource("1_douyu")
+shader_parameter/mask_smoothing = 0.5
+shader_parameter/noise_texture = SubResource("NoiseTexture2D_douyu")
+shader_parameter/noise_speed = Vector2(0.7, 0.3)
+shader_parameter/noise_strength = 0.250000011875
+
+[sub_resource type="Gradient" id="Gradient_wphme"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_uirip"]
+gradient = SubResource("Gradient_wphme")
+
+[sub_resource type="Gradient" id="Gradient_fyki0"]
+offsets = PackedFloat32Array(0.8, 1)
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_wphme"]
+gradient = SubResource("Gradient_fyki0")
+
+[sub_resource type="Curve" id="Curve_2jr0y"]
+_data = [Vector2(0.006772008, 0.5), 0.0, 0.0, 0, 0, Vector2(0.66139954, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.4867257), -3.854323, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_uirip"]
+curve = SubResource("Curve_2jr0y")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_h5wgx"]
+particle_flag_disable_z = true
+angle_min = -179.99998
+angle_max = 180.00002
+spread = 10.0
+initial_velocity_min = 200.0
+initial_velocity_max = 300.0
+gravity = Vector3(0, 0, 0)
+damping_min = 100.00001
+damping_max = 200.00002
+scale_curve = SubResource("CurveTexture_uirip")
+color_ramp = SubResource("GradientTexture1D_wphme")
+
+[sub_resource type="Gradient" id="Gradient_2jr0y"]
+offsets = PackedFloat32Array(0.59205776, 1)
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_fyki0"]
+gradient = SubResource("Gradient_2jr0y")
+
+[sub_resource type="Gradient" id="Gradient_uirip"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0, 0.18661971, 0.39788732, 0.5880282, 0.88380283)
+colors = PackedColorArray(0.6862745, 0.36078432, 0.023529412, 1, 0.99607843, 0.40392157, 0, 1, 0.9882353, 0.52156866, 0.078431375, 1, 1, 1, 0.38431373, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_h5wgx"]
+gradient = SubResource("Gradient_uirip")
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_2jr0y"]
+noise_type = 3
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_wphme"]
+noise = SubResource("FastNoiseLite_2jr0y")
+seamless = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_wphme"]
+shader = ExtResource("2_fyki0")
+shader_parameter/cutoff = 0.3
+shader_parameter/color_ramp = SubResource("GradientTexture1D_h5wgx")
+shader_parameter/color_falloff_ramp = SubResource("GradientTexture1D_fyki0")
+shader_parameter/additive_strength = 0.5
+shader_parameter/additive_blend = Vector2(0.4, 1)
+shader_parameter/noise_texture = SubResource("NoiseTexture2D_wphme")
+shader_parameter/noise_speed = Vector2(0.1, 0)
+shader_parameter/noise_strength = 0.2000000095
+
+[node name="Node" type="Node" unique_id=623860751 node_paths=PackedStringArray("subviewport", "texturerect")]
+script = ExtResource("1_wphme")
+subviewport = NodePath("SubViewport")
+texturerect = NodePath("TextureRect")
+
+[node name="SubViewport" type="SubViewport" parent="." unique_id=819808682]
+transparent_bg = true
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="SubViewport" unique_id=1434349319]
+material = SubResource("ShaderMaterial_fyki0")
+position = Vector2(256, 256)
+amount = 40
+texture = SubResource("GradientTexture2D_uirip")
+visibility_rect = Rect2(-100, -100, 400, 200)
+process_material = SubResource("ParticleProcessMaterial_h5wgx")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=997313587]
+material = SubResource("ShaderMaterial_wphme")
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -256.0
+offset_top = -256.0
+offset_right = 256.0
+offset_bottom = 256.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(256, 256)

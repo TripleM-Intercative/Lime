@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dqnx65xsg6m66" path="res://scripts/vfx/line_vfx.gd" id="1_32e0w"]
 [ext_resource type="Shader" uid="uid://bypkd3vrtahkl" path="res://shader/vfx/laser_line.gdshader" id="3_1gch6"]
-[ext_resource type="Shader" uid="uid://dnf76ekysn5xf" path="res://shader/vfx/radial_cutout_mix.gdshader" id="5_jqv23"]
+[ext_resource type="Shader" uid="uid://dnf76ekysn5xf" path="res://shader/vfx/radial_cutout.gdshader" id="5_jqv23"]
 
 [sub_resource type="Gradient" id="Gradient_daiji"]
 interpolation_mode = 2
@@ -21,7 +21,7 @@ curve = SubResource("Curve_bawts")
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_1vivr"]
 shader = ExtResource("3_1gch6")
-shader_parameter/appear = 1.0
+shader_parameter/appear = 0.4539057159423828
 shader_parameter/vanish = 0.0
 shader_parameter/appear_smoothing = 0.01
 shader_parameter/vanish_smoothing = 0.04
@@ -33,6 +33,7 @@ shader_parameter/scale_curve_width = 0.050000002375
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_a06w7"]
 shader = ExtResource("5_jqv23")
+shader_parameter/additive_mode = false
 shader_parameter/smoothing = 0.1
 
 [sub_resource type="Gradient" id="Gradient_bawts"]
@@ -69,7 +70,7 @@ particle_flag_align_y = true
 particle_flag_disable_z = true
 emission_shape = 1
 emission_sphere_radius = 0.5
-direction = Vector3(-0.4077852, -0.91307795, 0)
+direction = Vector3(-0.9293925, -0.36909303, 0)
 spread = 35.0
 initial_velocity_min = 20.0
 initial_velocity_max = 40.0
@@ -84,6 +85,7 @@ color_initial_ramp = SubResource("GradientTexture1D_pxas8")
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_bt3ye"]
 shader = ExtResource("5_jqv23")
+shader_parameter/additive_mode = false
 shader_parameter/smoothing = 0.370000017575
 
 [sub_resource type="Gradient" id="Gradient_bt3ye"]
@@ -110,7 +112,7 @@ curve = SubResource("Curve_djxf5")
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_32v62"]
 particle_flag_disable_z = true
-direction = Vector3(-0.4077852, -0.91307795, 0)
+direction = Vector3(-0.9293925, -0.36909303, 0)
 spread = 90.0
 initial_velocity_min = 10.0
 initial_velocity_max = 30.0
@@ -127,7 +129,7 @@ color_ramp = SubResource("GradientTexture1D_5fvdj")
 [node name="Node" type="Node" unique_id=439962340]
 
 [node name="RayCast2D" type="RayCast2D" parent="." unique_id=1779101656 node_paths=PackedStringArray("line", "particles")]
-target_position = Vector2(77.63985, -184.3151)
+target_position = Vector2(199.83463, -8.131489)
 collide_with_areas = true
 script = ExtResource("1_32e0w")
 line = NodePath("Line")
@@ -135,14 +137,13 @@ particles = [NodePath("SparkParticles"), NodePath("DustParticles")]
 
 [node name="Line" type="Line2D" parent="RayCast2D" unique_id=1918830287]
 material = SubResource("ShaderMaterial_1vivr")
-points = PackedVector2Array(0, 0, 77.63985, -184.3151)
+points = PackedVector2Array(0, 0, 199.83463, -8.131489)
 texture_mode = 2
 
 [node name="SparkParticles" type="GPUParticles2D" parent="RayCast2D" unique_id=1968170175]
 self_modulate = Color(1.8247963, 1.8247963, 1.8247963, 1)
 material = SubResource("ShaderMaterial_a06w7")
-position = Vector2(95.92215, -9.130775)
-emitting = false
+position = Vector2(90.70608, -3.6909292)
 amount = 30
 texture = SubResource("GradientTexture2D_bawts")
 lifetime = 0.5
@@ -150,8 +151,7 @@ process_material = SubResource("ParticleProcessMaterial_hl8vi")
 
 [node name="DustParticles" type="GPUParticles2D" parent="RayCast2D" unique_id=1670505578]
 material = SubResource("ShaderMaterial_bt3ye")
-position = Vector2(95.92215, -9.130775)
-emitting = false
+position = Vector2(90.70608, -3.6909292)
 amount = 12
 texture = SubResource("GradientTexture2D_1vivr")
 lifetime = 0.4

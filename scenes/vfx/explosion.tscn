@@ -2,7 +2,7 @@
 
 [ext_resource type="Shader" uid="uid://m64atko7aqgk" path="res://shader/vfx/explosion_smoke_particles.gdshader" id="2_b5hw4"]
 [ext_resource type="Shader" uid="uid://dvasw8jod61eb" path="res://shader/vfx/explosion_rock_particles.gdshader" id="3_b5hw4"]
-[ext_resource type="Shader" uid="uid://bdq3r4w2rpx66" path="res://shader/vfx/radial_cutout_add.gdshader" id="5_8r6e1"]
+[ext_resource type="Shader" uid="uid://dnf76ekysn5xf" path="res://shader/vfx/radial_cutout.gdshader" id="5_8r6e1"]
 [ext_resource type="Shader" uid="uid://baswd66bgbby8" path="res://shader/vfx/explosion_back.gdshader" id="5_70bji"]
 [ext_resource type="Shader" uid="uid://nrufx71p2sli" path="res://shader/vfx/explosion_front.gdshader" id="6_8r6e1"]
 
@@ -255,6 +255,7 @@ shader_parameter/noise_speed = Vector3(0.7, 0.3, 0.5)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_h3a20"]
 shader = ExtResource("5_8r6e1")
+shader_parameter/additive_mode = true
 shader_parameter/smoothing = 0.1
 
 [sub_resource type="Gradient" id="Gradient_gwyxj"]

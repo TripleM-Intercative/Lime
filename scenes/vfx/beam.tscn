@@ -80,7 +80,7 @@ curve = SubResource("Curve_hy2g8")
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_v5gy4"]
 particle_flag_disable_z = true
-direction = Vector3(-0.99944705, -0.0332512, 0)
+direction = Vector3(-0.45475355, 0.8906173, 0)
 spread = 90.0
 initial_velocity_min = 50.0
 initial_velocity_max = 70.0
@@ -95,7 +95,7 @@ color_ramp = SubResource("GradientTexture1D_nd3fc")
 [node name="Node" type="Node" unique_id=439962340]
 
 [node name="RayCast2D" type="RayCast2D" parent="." unique_id=1779101656 node_paths=PackedStringArray("line", "particles")]
-target_position = Vector2(-199.99089, -1.9088361)
+target_position = Vector2(149.8117, 132.50076)
 collide_with_areas = true
 script = ExtResource("1_560w2")
 line = NodePath("BeamLine")
@@ -103,13 +103,13 @@ particles = [NodePath("BeamParticles")]
 
 [node name="BeamLine" type="Line2D" parent="RayCast2D" unique_id=661874005]
 material = SubResource("ShaderMaterial_ay2m2")
-points = PackedVector2Array(0, 0, -199.99089, -1.9088361)
+points = PackedVector2Array(0, 0, 149.8117, 132.50076)
 width = 70.0
 texture_mode = 2
 
 [node name="BeamParticles" type="GPUParticles2D" parent="RayCast2D" unique_id=911386526]
 material = SubResource("CanvasItemMaterial_8vrlf")
-position = Vector2(97.28784, -9.625162)
+position = Vector2(95.45244, 8.906224)
 emitting = false
 amount = 20
 texture = SubResource("GradientTexture2D_hy2g8")

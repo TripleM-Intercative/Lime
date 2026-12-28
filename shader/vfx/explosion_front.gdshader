@@ -5,7 +5,10 @@ uniform float smoothing_scale = 1.5;
 
 group_uniforms anim;
 uniform float spark_alpha : hint_range(0.0, 1.0, 0.001) = 1.0;
-uniform float core_value : hint_range(0.0, 1.0, 0.001) = 0.0;
+uniform float core_size_value : hint_range(0.0, 1.0, 0.001) = 0.0;
+uniform float core_rotation_value : hint_range(0.0, 1.0, 0.001) = 0.0;
+uniform float core_heat_value : hint_range(0.0, 1.0, 0.001) = 0.0;
+uniform float core_noise_value : hint_range(0.0, 1.0, 0.001) = 0.0;
 uniform float core_alpha : hint_range(0.0, 1.0, 0.001) = 1.0;
 
 group_uniforms color;
@@ -79,14 +82,14 @@ void fragment() {
 	spark_mask = (spark_mask + spark_glow_mask) * spark_alpha;
 	
 	// Core Mask
-	float core_radius = core_size * (1.0 - pow(1.0 - clamp(core_value, 0.0, 1.0), 3.0));
+	float core_radius = core_size * core_size_value;
 	
 	vec2 radius_noise_uv = vec2(0.0);
 	float radius_noise = 0.0;
 	float core_radius_scale = 1.0;
 	
 	radius_noise_uv = vec2(angle * float(radius_noise_frquency.x), radius_noise_seed.x);
-	radius_noise_uv += vec2(0.0, core_value * noise_speed.x);
+	radius_noise_uv += vec2(0.0, core_noise_value * noise_speed.x);
 	radius_noise = texture(soft_noise_texture, radius_noise_uv).r;
 	core_radius_scale += (radius_noise - 0.5) * radius_noise_strength;
 	
@@ -97,7 +100,7 @@ void fragment() {
 	vec2 core_uv = centered_uv / max(core_radius, 0.01);
 	float core_dist = length(core_uv);
 	
-	float core_rotation = core_rotation_ammont * core_value * (1.0 - clamp(core_dist, 0.0, 1.0));
+	float core_rotation = core_rotation_ammont * core_rotation_value * (1.0 - clamp(core_dist, 0.0, 1.0));
 	mat2 core_rotation_mat = mat2(
 		vec2(cos(core_rotation), -sin(core_rotation)), 
 		vec2(sin(core_rotation), cos(core_rotation))
@@ -110,19 +113,19 @@ void fragment() {
 	
 	// Core Texture
 	vec2 soft_noise_uv = core_uv * 0.5 + 0.5;
-	soft_noise_uv += vec2(core_value * noise_speed.y, 0.0);
+	soft_noise_uv += vec2(core_noise_value * noise_speed.y, 0.0);
 	float soft_noise = texture(soft_noise_texture, soft_noise_uv).r;
 	
 	vec2 cell_noise_distortion = vec2(soft_noise - 0.5) * cell_noise_distortion_strength;
 	
 	vec2 cell_noise_uv = core_uv * 0.5 * cell_noise_density + 0.5 + cell_noise_distortion;
-	cell_noise_uv += vec2(0.0, core_value * noise_speed.z);
+	cell_noise_uv += vec2(0.0, core_noise_value * noise_speed.z);
 	float cell_noise = texture(cell_noise_texture, cell_noise_uv).r;
 	
 	core_dist = clamp(core_dist, 0.0, 1.0);
 	
-	float global_heat = 1.0 - smoothstep(global_heat_fade.x, global_heat_fade.y, core_value);
-	float radial_heat = mix(1.0 - core_dist, core_dist, smoothstep(radial_heat_fade.x, radial_heat_fade.y, core_value));
+	float global_heat = 1.0 - smoothstep(global_heat_fade.x, global_heat_fade.y, core_heat_value);
+	float radial_heat = mix(1.0 - core_dist, core_dist, smoothstep(radial_heat_fade.x, radial_heat_fade.y, core_heat_value));
 	
 	float heat = 0.0;
 	heat += (soft_noise - 0.5) * soft_noise_strength;
